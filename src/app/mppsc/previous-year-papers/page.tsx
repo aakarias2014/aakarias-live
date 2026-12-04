@@ -350,6 +350,24 @@ export default async function MppscPreviousYearPapersPage() {
         </Section>
       )}
 
+      {/* Cluster Link Banner to MPPSC Syllabus */}
+      <Section className="py-6">
+        <Container size="narrow">
+          <div className="rounded-2xl border border-primary/20 bg-primary/5 p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div>
+              <p className="font-bold text-foreground">नवीनतम MPPSC सिलेबस के साथ PYQs का मिलान करें</p>
+              <p className="text-xs text-muted-foreground mt-0.5">Prelims 10 Units और Mains Paper 1–6 का सम्पूर्ण पाठ्यक्रम PDF देखें</p>
+            </div>
+            <Link
+              href="/mppsc/syllabus"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-primary px-4 py-2 text-xs font-bold text-primary-foreground hover:bg-primary/90 transition shrink-0"
+            >
+              MPPSC Syllabus 2026-27 →
+            </Link>
+          </div>
+        </Container>
+      </Section>
+
       {/* FAQs Section */}
       <Section className="py-12">
         <Container size="narrow">

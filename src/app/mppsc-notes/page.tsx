@@ -339,6 +339,24 @@ export default function HindiMppscNotesPage() {
         </Container>
       </Section>
 
+      {/* Cluster Link Banner to MPPSC Syllabus */}
+      <Section className="py-6">
+        <Container size="narrow">
+          <div className="rounded-2xl border border-primary/20 bg-primary/5 p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div>
+              <p className="font-bold text-foreground">MPPSC Syllabus 2026-27 (Prelims &amp; Mains PDF)</p>
+              <p className="text-xs text-muted-foreground mt-0.5">नोट्स पढ़ने से पहले यूनिट-वार आधिकारिक MPPSC पाठ्यक्रम की जाँच करें</p>
+            </div>
+            <Link
+              href="/mppsc/syllabus"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-primary px-4 py-2 text-xs font-bold text-primary-foreground hover:bg-primary/90 transition shrink-0"
+            >
+              सिलेबस देखें →
+            </Link>
+          </div>
+        </Container>
+      </Section>
+
       {/* FAQ Accordion Section */}
       <Section className="bg-background font-devanagari" title="अक्सर पूछे जाने वाले प्रश्न (FAQs)" description="आकार आईएएस एमपीपीएससी अध्ययन सामग्री, ऑर्डर करने की प्रक्रिया और उपलब्ध प्रारूपों के बारे में तुरंत उत्तर प्राप्त करें।">
         <Container size="narrow">

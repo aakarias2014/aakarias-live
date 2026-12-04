@@ -10,6 +10,11 @@ import {
   ExamPageSummaryAndFacts,
   ExamPageChangelog,
 } from "@/components/mppsc/exam-page-blocks";
+import {
+  MppscStructureInfographic,
+  LiteYouTubeVideo,
+  MppscAeoOverlapAndStrategy,
+} from "@/components/mppsc/syllabus-aeo-sections";
 import { JsonLd } from "@/components/seo/json-ld";
 import { breadcrumbJsonLd, articleJsonLd, faqJsonLd, jsonLdGraph } from "@/lib/seo/jsonld";
 import { siteConfig } from "@/lib/site-config";
@@ -50,29 +55,54 @@ export async function generateMetadata(): Promise<Metadata> {
 
 const faqsEn = [
   {
-    question: "What are the key changes in the MPPSC Syllabus 2026?",
+    question: "What are the key changes in the MPPSC Syllabus 2026-27?",
     answer:
-      "The MPPSC 2026 examination scheme introduces (3R - W) negative marking in the Preliminary examination (100 MCQs, 300 marks per paper). The Mains examination consists of 6 descriptive papers totaling 1500 marks, with enhanced focus on case studies, philosophy, public administration, and contemporary MP heritage.",
+      "The official MPPSC 2026 examination scheme uses (3R - W) negative marking in Prelims (100 MCQs, 300 marks per paper). Mains has 6 descriptive papers totaling 1500 marks, featuring case studies, entrepreneurship, philosophy, public administration, and updated Madhya Pradesh heritage and development topics.",
   },
   {
     question: "How many papers are there in MPPSC Prelims, and is there negative marking?",
     answer:
-      "MPPSC Prelims consists of 2 objective papers: Paper 1 (General Studies - 10 Units) and Paper 2 (CSAT). Each paper carries 100 questions (300 marks) with (3R - W) negative marking (1 mark deducted for every incorrect response). For State Administrative Services, CSAT is qualifying only.",
+      "MPPSC Prelims consists of 2 objective papers: Paper 1 (General Studies - 10 Units) and Paper 2 (CSAT). Each paper has 100 questions (300 marks) with 1/3rd negative marking under the (3R - W) formula. For State Administrative Services, CSAT is qualifying only.",
   },
   {
     question: "What is the total marks breakdown for MPPSC Mains Examination?",
     answer:
-      "MPPSC Mains is conducted for 1500 marks across 6 papers: GS 1 (300), GS 2 (300), GS 3 (300), GS 4 (300), General Hindi (200), and Hindi Essay (100). The interview carries 185 marks, making the grand merit total 1685 marks.",
+      "MPPSC Mains is conducted for 1500 marks across 6 compulsory papers: GS 1 (300), GS 2 (300), GS 3 (300), GS 4 (300), General Hindi (200), and Hindi Essay (100). The personality interview carries 185 marks, making the final merit total 1685 marks.",
   },
   {
-    question: "How can I download the official MPPSC 2026 Syllabus PDF?",
+    question: "How can I download the official MPPSC Syllabus PDF in Hindi and English?",
     answer:
-      "Candidates can download official PDFs for MPPSC Prelims 10 Units breakdown and MPPSC Mains Papers 1-6 in both English and Hindi free of cost directly from Aakar IAS at aakarias.com.",
+      "Candidates can download clean, text-based PDFs for MPPSC Prelims 10 Units and MPPSC Mains Papers 1-6 in both English and Hindi free of cost directly from Aakar IAS at aakarias.com/en/mppsc/syllabus.",
   },
   {
     question: "What topics are included in MPPSC Prelims Paper 1 Unit 10?",
     answer:
-      "Unit 10 is dedicated to 'Tribes of Madhya Pradesh — Heritage, Folk Culture & Folk Literature', covering demographic distribution, PVTG, constitutional safeguards, tribal welfare schemes, folk arts, and contributions of tribal leaders to the freedom struggle.",
+      "Prelims Unit 10 focuses on 'Tribes of Madhya Pradesh — Heritage, Folk Culture & Folk Literature', covering tribal geography, PVTGs (Baiga, Bharia, Sahariya), constitutional safeguards, welfare schemes, folk arts, and tribal freedom fighters.",
+  },
+  {
+    question: "What is the minimum qualifying score required in MPPSC Prelims?",
+    answer:
+      "Candidates must score at least 40% (Unreserved) or 30% (Reserved categories) in Prelims Paper 2 (CSAT) to qualify. However, the Mains cutoff is decided solely on Paper 1 (General Studies) marks out of 300.",
+  },
+  {
+    question: "Is there any optional subject in MPPSC Mains?",
+    answer:
+      "No, MPPSC State Service Mains does not have an optional subject. Every candidate appears for the same 6 compulsory papers: GS Papers 1 to 4 (300 marks each), General Hindi (200 marks), and Hindi Essay & Drafting (100 marks).",
+  },
+  {
+    question: "How much weightage does Madhya Pradesh GK carry in MPPSC?",
+    answer:
+      "Madhya Pradesh-specific topics account for roughly 35% to 40% of questions in both Prelims and Mains. Prelims Units 2, 4, 5, 6, and 10 are the highest-scoring MP-focused modules in the entire syllabus.",
+  },
+  {
+    question: "Which medium can be used for MPPSC Mains Papers 5 and 6?",
+    answer:
+      "While GS Papers 1 to 4 can be written in either Hindi or English medium, Paper 5 (General Hindi & Grammar - 200 marks) and Paper 6 (Hindi Essay & Drafting - 100 marks) must be answered strictly in Hindi.",
+  },
+  {
+    question: "How does MPPSC syllabus differ from UPSC CSE syllabus?",
+    answer:
+      "Unlike UPSC, MPPSC has no optional subject in Mains and dedicates heavy weightage to Madhya Pradesh history, geography, economy, and tribal culture (Unit 10), alongside a compulsory 200-mark General Hindi paper.",
   },
 ];
 
@@ -301,14 +331,17 @@ export default async function EnMppscSyllabus2026Page() {
 
             <InlineCounsellingCta locale="en" />
 
+            <MppscStructureInfographic locale="en" />
+            <LiteYouTubeVideo video={examPage?.video} />
+
             <hr />
 
             {/* ═══════════════════════════════════════════════════════════
                  1. PRELIMINARY EXAM PATTERN
                 ═══════════════════════════════════════════════════════════ */}
-            <h2 id="prelims-pattern">1. Preliminary Examination — Exam Pattern</h2>
+            <h2 id="prelims-pattern">1. Preliminary Examination — Exam Pattern (प्रारंभिक परीक्षा पैटर्न)</h2>
             <p>
-              The Preliminary Examination consists of <strong>two objective (multiple-choice) papers</strong>:
+              MPPSC Prelims (Stage 1) is an OMR-based objective screening exam with <strong>two papers</strong> (Paper 1 General Studies &amp; Paper 2 CSAT, 300 marks each):
             </p>
 
             <div className="overflow-x-auto">
@@ -1949,6 +1982,8 @@ export default async function EnMppscSyllabus2026Page() {
                 </tbody>
               </table>
             </div>
+
+            <MppscAeoOverlapAndStrategy locale="en" />
 
             <blockquote>
               <p>

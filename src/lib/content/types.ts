@@ -243,6 +243,7 @@ export interface ArticleListItem {
   locale: Locale;
   href: string;
   syllabus?: string[];
+  mppscSyllabusUnit?: string;
   type?: string;
 }
 

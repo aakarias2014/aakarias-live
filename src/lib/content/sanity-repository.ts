@@ -109,6 +109,7 @@ interface RawArticleCard {
   author?: RawAuthor;
   tags?: RawTag[];
   syllabus?: string[];
+  mppscSyllabusUnit?: string;
   _type: string;
 }
 
@@ -155,6 +156,7 @@ function cardProjection(locale: Locale): string {
     "author": author-> ${authorProjection},
     "tags": tags[]-> ${tagProjection},
     syllabus,
+    mppscSyllabusUnit,
     _type
   }`;
 }
@@ -388,6 +390,7 @@ function mapCard(raw: any, locale: Locale): ArticleListItem {
     locale,
     href: articleHref(slug, raw._type, locale),
     syllabus: raw.syllabus,
+    mppscSyllabusUnit: raw.mppscSyllabusUnit,
     type: raw._type,
   };
 }
@@ -674,6 +677,7 @@ export class SanityRepository implements ContentRepository {
       "author": author-> ${authorProjection},
       "tags": tags[]-> ${tagProjection},
       syllabus,
+      mppscSyllabusUnit,
       "mcqs": mcqs[]{
         "question": ${isHi ? "coalesce(question, questionEn)" : "coalesce(questionEn, question)"},
         "options": ${isHi ? "coalesce(options, optionsEn)" : "coalesce(optionsEn, options)"},
@@ -845,6 +849,7 @@ export class SanityRepository implements ContentRepository {
           author: raw.author as RawAuthor | undefined,
           tags: raw.tags as RawTag[] | undefined,
           syllabus: raw.syllabus as string[] | undefined,
+          mppscSyllabusUnit: raw.mppscSyllabusUnit as string | undefined,
           _type: raw._type || "staticGk",
         },
         locale,

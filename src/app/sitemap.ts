@@ -26,6 +26,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     enPublications,
     hiOnlineCourses,
     enOnlineCourses,
+    examSyllabus,
+    examPrelims,
+    examMains,
   ] = await Promise.all([
     repo.getAllSlugs("hi"),
     repo.getAllSlugs("en"),
@@ -39,7 +42,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     repo.listPublications("en"),
     repo.listOnlineCourses("hi"),
     repo.listOnlineCourses("en"),
+    repo.getExamPage("mppsc-syllabus", "hi"),
+    repo.getExamPage("mppsc-prelims-syllabus", "hi"),
+    repo.getExamPage("mppsc-mains-syllabus", "hi"),
   ]);
+
+  const syllabusLastMod = new Date(examSyllabus?.lastUpdated || "2026-12-04");
+  const prelimsLastMod = new Date(examPrelims?.lastUpdated || "2026-12-04");
+  const mainsLastMod = new Date(examMains?.lastUpdated || "2026-12-04");
 
   const staticPages: MetadataRoute.Sitemap = [
     // ─── Core pages ─────────────────────────────────────────────────
@@ -55,9 +65,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${siteConfig.url}/upsc`, changeFrequency: "weekly", priority: 0.8 },
     { url: `${siteConfig.url}/mppsc`, changeFrequency: "weekly", priority: 0.95 },
     { url: `${siteConfig.url}/mppsc-notes`, changeFrequency: "weekly", priority: 0.95 },
-    { url: `${siteConfig.url}/mppsc/syllabus`, changeFrequency: "monthly", priority: 0.98 },
-    { url: `${siteConfig.url}/mppsc/mains-syllabus`, changeFrequency: "monthly", priority: 0.98 },
-    { url: `${siteConfig.url}/mppsc/prelims-syllabus`, changeFrequency: "monthly", priority: 0.98 },
+    { url: `${siteConfig.url}/mppsc/syllabus`, lastModified: syllabusLastMod, changeFrequency: "monthly", priority: 0.98 },
+    { url: `${siteConfig.url}/mppsc/mains-syllabus`, lastModified: mainsLastMod, changeFrequency: "monthly", priority: 0.98 },
+    { url: `${siteConfig.url}/mppsc/prelims-syllabus`, lastModified: prelimsLastMod, changeFrequency: "monthly", priority: 0.98 },
     { url: `${siteConfig.url}/mppsc/previous-year-papers`, changeFrequency: "weekly", priority: 0.9 },
     { url: `${siteConfig.url}/mppsc/question-paper-2016`, changeFrequency: "weekly", priority: 0.95 },
     { url: `${siteConfig.url}/mppsc/books-and-ncert-list`, changeFrequency: "weekly", priority: 0.9 },
@@ -124,9 +134,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${siteConfig.url}/en/mppsc/previous-year-papers`, changeFrequency: "weekly", priority: 0.85 },
     { url: `${siteConfig.url}/en/mppsc/question-paper-2016`, changeFrequency: "weekly", priority: 0.9 },
     { url: `${siteConfig.url}/en/mppsc/books-and-ncert-list`, changeFrequency: "weekly", priority: 0.85 },
-    { url: `${siteConfig.url}/en/mppsc/syllabus`, changeFrequency: "monthly", priority: 0.95 },
-    { url: `${siteConfig.url}/en/mppsc/prelims-syllabus`, changeFrequency: "monthly", priority: 0.95 },
-    { url: `${siteConfig.url}/en/mppsc/mains-syllabus`, changeFrequency: "monthly", priority: 0.95 },
+    { url: `${siteConfig.url}/en/mppsc/syllabus`, lastModified: syllabusLastMod, changeFrequency: "monthly", priority: 0.95 },
+    { url: `${siteConfig.url}/en/mppsc/prelims-syllabus`, lastModified: prelimsLastMod, changeFrequency: "monthly", priority: 0.95 },
+    { url: `${siteConfig.url}/en/mppsc/mains-syllabus`, lastModified: mainsLastMod, changeFrequency: "monthly", priority: 0.95 },
     { url: `${siteConfig.url}/en/mppsc/toppers-copy`, changeFrequency: "weekly", priority: 0.6 },
     { url: `${siteConfig.url}/en/publications`, changeFrequency: "weekly", priority: 0.7 },
     { url: `${siteConfig.url}/en/publications/bharat-ka-itihas`, changeFrequency: "monthly", priority: 0.65 },

@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { revalidatePath, revalidateTag } from "next/cache";
 import crypto from "crypto";
+import { pingIndexNow } from "@/lib/seo/indexnow";
 
 // Function to verify HMAC SHA256 signature from Sanity
 function isValidSignature(body: string, signature: string, secret: string): boolean {
@@ -96,7 +97,15 @@ export async function POST(req: NextRequest) {
     }
 
     // Revalidate specific slugs
-    if (slugString) {
+    if (_type === "examPage") {
+      const examPathMap: Record<string, string> = {
+        "mppsc-syllabus": "/mppsc/syllabus",
+        "mppsc-prelims-syllabus": "/mppsc/prelims-syllabus",
+        "mppsc-mains-syllabus": "/mppsc/mains-syllabus",
+      };
+      const targetExamPath = (slugString && examPathMap[slugString]) || "/mppsc/syllabus";
+      pathsToRevalidate.push(targetExamPath, `/en${targetExamPath}`, "/llms.txt", "/llms-full.txt", "/sitemap-pdfs.xml");
+    } else if (slugString) {
       pathsToRevalidate.push(`/${segment}/${slugString}`);
       pathsToRevalidate.push(`/en/${segment}/${slugString}`);
       // Cross-link only for types that share slugs between routes
@@ -154,6 +163,7 @@ export async function POST(req: NextRequest) {
       testSchedule: "testSchedules",
       mediaRelease: "mediaReleases",
       examCalendar: "examCalendar",
+      examPage: "examPages",
     };
 
     const targetTag = tagMap[_type];
@@ -166,11 +176,17 @@ export async function POST(req: NextRequest) {
       console.log(`[ISR] Revalidated cache tag: ${targetTag}`);
     }
 
+    let indexNowResult: { ok: boolean; status?: number; count: number } | null = null;
+    if (["examPage", "currentAffairs", "current-affairs", "staticGk", "static-gk", "editorial", "blog", "notification", "notifications"].includes(_type)) {
+      indexNowResult = await pingIndexNow(pathsToRevalidate);
+    }
+
     return NextResponse.json({
       revalidated: true,
       message: `Successfully revalidated ${pathsToRevalidate.length} paths and tag ${targetTag || "none"}`,
       paths: pathsToRevalidate,
       tag: targetTag || null,
+      indexNow: indexNowResult,
     });
   } catch (err) {
     console.error("ISR revalidation execution error:", err);

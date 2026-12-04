@@ -16,8 +16,35 @@ import { MobileTableOfContents } from "@/components/article/table-of-contents";
  * Background, Key Highlights, …) + inline blocks.
  */
 export function ArticleBody({ article, ads }: { article: Article; ads?: AdConfig[] }) {
+  const prelimsHref = article.locale === "en" ? "/en/mppsc/prelims-syllabus" : "/mppsc/prelims-syllabus";
+  const syllabusHref = article.locale === "en" ? "/en/mppsc/syllabus" : "/mppsc/syllabus";
   return (
     <div className="prose-aakar space-y-6">
+      {article.mppscSyllabusUnit && (
+        <div className="not-prose flex flex-wrap items-center justify-between gap-2 rounded-xl border border-primary/25 bg-primary/5 px-4 py-3 text-sm">
+          <span className="font-medium text-foreground">
+            {article.locale === "en" ? (
+              <>
+                Syllabus Mapping: This topic is covered under{" "}
+                <Link href={prelimsHref} className="font-bold text-primary hover:underline">
+                  MPPSC Prelims {article.mppscSyllabusUnit}
+                </Link>
+              </>
+            ) : (
+              <>
+                सिलेबस मैपिंग: यह टॉपिक{" "}
+                <Link href={prelimsHref} className="font-bold text-primary hover:underline">
+                  MPPSC Prelims {article.mppscSyllabusUnit}
+                </Link>{" "}
+                में आता है
+              </>
+            )}
+          </span>
+          <Link href={syllabusHref} className="text-xs font-semibold text-primary hover:underline">
+            {article.locale === "en" ? "Full MPPSC Syllabus →" : "सम्पूर्ण MPPSC सिलेबस →"}
+          </Link>
+        </div>
+      )}
       {((article.tableOfContents && article.tableOfContents.length > 0) || (article.sections && article.sections.length > 0)) && (
         <MobileTableOfContents items={article.tableOfContents} sections={article.sections} locale={article.locale} />
       )}
