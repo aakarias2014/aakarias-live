@@ -1323,7 +1323,11 @@ export class SanityRepository implements ContentRepository {
   async search(query: string, locale: Locale, limit = 8): Promise<SearchHit[]> {
     if (!query?.trim()) return [];
     const isHi = locale === "hi";
-    const q = `*[ _type in ["currentAffairs","article","editorial","onlineCourse"] && !(_id in path("drafts.**")) &&
+    const stripHtml = (s?: string) =>
+      typeof s === "string"
+        ? s.replace(/<br\s*\/?>/gi, " ").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim()
+        : s;
+    const q = `*[ _type in ["currentAffairs","staticGk","article","editorial","onlineCourse"] && !(_id in path("drafts.**")) &&
       [title, titleEn, titleHi, excerpt, excerptEn, description, descriptionHi, descriptionEn] match "*"+$query+"*"
     ] | order(publishedAt desc) [0...$limit] {
       "id": _id,
@@ -1352,10 +1356,10 @@ export class SanityRepository implements ContentRepository {
       revalidate: 60,
       tags: ["search"],
     });
-    return raw.map((r) => ({
+    return (raw || []).map((r) => ({
       id: r.id,
-      title: r.title,
-      excerpt: r.excerpt,
+      title: stripHtml(r.title) || r.title,
+      excerpt: stripHtml(r.excerpt),
       category: r.category,
       date: r.date,
       image: mapImage(r.featuredImage)?.url ?? null,
