@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowRight, X } from "lucide-react";
+import { trackEvent } from "@/lib/analytics";
 
 export function isContentPagePath(pathname: string): boolean {
   const clean = pathname.replace(/^\/en(?=\/|$)/, "") || "/";
@@ -21,6 +22,7 @@ export function StickyCounsellingBar() {
   const pathname = usePathname() ?? "/";
   const [visible, setVisible] = useState(false);
   const [dismissed, setDismissed] = useState(false);
+  const trackedView = useRef(false);
 
   const isEn = pathname.startsWith("/en");
   const showOnPage = isContentPagePath(pathname);
@@ -33,13 +35,20 @@ export function StickyCounsellingBar() {
       if (scrollable <= 0) return;
       if (window.scrollY / scrollable >= 0.5) {
         setVisible(true);
+        if (!trackedView.current) {
+          trackedView.current = true;
+          trackEvent("cta_view", {
+            cta_location: "sticky_counselling_bar",
+            page_path: pathname,
+          });
+        }
       }
     };
 
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
     return () => window.removeEventListener("scroll", onScroll);
-  }, [showOnPage, dismissed]);
+  }, [showOnPage, dismissed, pathname]);
 
   if (!showOnPage || !visible || dismissed) return null;
 
@@ -56,7 +65,14 @@ export function StickyCounsellingBar() {
       </p>
       <div className="flex items-center gap-2 shrink-0">
         <Link
-          href={isEn ? "/en/contact" : "/contact"}
+          href={isEn ? "/en/contact?source=sticky_counselling_bar" : "/contact?source=sticky_counselling_bar"}
+          onClick={() =>
+            trackEvent("cta_click", {
+              cta_location: "sticky_counselling_bar",
+              action: "contact",
+              page_path: pathname,
+            })
+          }
           className="inline-flex items-center gap-1 rounded-lg bg-primary px-3 py-1.5 text-xs font-bold text-primary-foreground hover:bg-primary/90 transition-colors"
         >
           {isEn ? "Free Counselling" : "फ्री काउंसलिंग"}

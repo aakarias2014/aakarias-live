@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useFormStatus } from "react-dom";
 import { submitContact } from "@/actions/contact";
+import { trackEvent } from "@/lib/analytics";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { CheckCircle2, AlertCircle, Send } from "lucide-react";
@@ -30,6 +31,11 @@ export function ContactForm({ locale = "hi" }: { locale?: "hi" | "en" }) {
       const res = await submitContact(data);
       setStatus(res);
       if (res.success) {
+        const params = typeof window !== "undefined" ? new URLSearchParams(window.location.search) : null;
+        trackEvent("lead_form_submit", {
+          source: params?.get("source") || "contact_form",
+          locale,
+        });
         (e.target as HTMLFormElement).reset();
       }
     } catch (err: any) {

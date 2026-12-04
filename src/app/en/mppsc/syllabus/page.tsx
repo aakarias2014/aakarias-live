@@ -137,6 +137,11 @@ export default async function EnMppscSyllabus2026Page() {
     { name: "Syllabus 2026", url: pageUrl },
   ]);
 
+  const realAuthor =
+    examPage?.author && !String(examPage.author.nameEn || "").toUpperCase().includes("TODO")
+      ? examPage.author
+      : undefined;
+
   const article = {
     ...articleJsonLd({
       title: examPage?.h1 || "MPPSC Syllabus 2026-27: Prelims & Mains Exam Pattern + Hindi/English PDF",
@@ -147,8 +152,9 @@ export default async function EnMppscSyllabus2026Page() {
       image: `${siteConfig.url}/api/og?title=MPPSC+Syllabus+2026-27&category=MPPSC&lang=en&type=article`,
       datePublished: "2026-01-05",
       dateModified: examPage?.lastUpdated || "2026-12-04",
-      authorName: examPage?.author?.nameEn || "Aakar IAS MPPSC Faculty",
-      authorUrl: `${siteConfig.url}/en/faculty/${examPage?.author?.slug || "aakar-ias-mppsc-faculty"}`,
+      authorName: realAuthor?.nameEn,
+      authorUrl: realAuthor?.slug ? `${siteConfig.url}/en/faculty/${realAuthor.slug}` : undefined,
+      authorSameAs: realAuthor?.sameAs,
       keywords: examPage?.keywords?.length
         ? examPage.keywords
         : [
@@ -184,7 +190,7 @@ export default async function EnMppscSyllabus2026Page() {
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <a
-                href="/downloads/mppsc-prelims-syllabus-in-english.pdf"
+                href="/downloads/mppsc-prelims-syllabus-english.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-lg bg-sky-600 px-4 py-2.5 text-sm font-bold text-white shadow-md transition hover:bg-sky-700"
@@ -192,7 +198,7 @@ export default async function EnMppscSyllabus2026Page() {
                 📥 MPPSC Prelims Syllabus (English PDF)
               </a>
               <a
-                href="/downloads/mppsc-prelims-syllabus-in-hindi.pdf"
+                href="/downloads/mppsc-prelims-syllabus-hindi.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-bold text-primary-foreground shadow-md transition hover:bg-primary/90"
@@ -200,7 +206,7 @@ export default async function EnMppscSyllabus2026Page() {
                 📥 MPPSC Prelims Syllabus (Hindi PDF)
               </a>
               <a
-                href="/downloads/mppsc-mains-syllabus-in-english.pdf"
+                href="/downloads/mppsc-mains-syllabus-english.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-bold text-white shadow-md transition hover:bg-indigo-700"
@@ -208,7 +214,7 @@ export default async function EnMppscSyllabus2026Page() {
                 📥 MPPSC Mains Syllabus (English PDF)
               </a>
               <a
-                href="/downloads/mppsc-mains-syllabus-in-hindi.pdf"
+                href="/downloads/mppsc-mains-syllabus-hindi.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-lg bg-emerald-600 px-4 py-2.5 text-sm font-bold text-white shadow-md transition hover:bg-emerald-700"

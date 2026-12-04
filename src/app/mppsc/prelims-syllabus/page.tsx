@@ -123,7 +123,7 @@ export default async function MppscPrelimsSyllabusPage() {
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <a
-                href="/downloads/mppsc-prelims-syllabus-in-hindi.pdf"
+                href="/downloads/mppsc-prelims-syllabus-hindi.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-bold text-primary-foreground shadow-md transition hover:bg-primary/90"
@@ -131,7 +131,7 @@ export default async function MppscPrelimsSyllabusPage() {
                 📥 MPPSC Prelims Syllabus (Hindi PDF)
               </a>
               <a
-                href="/downloads/mppsc-prelims-syllabus-in-english.pdf"
+                href="/downloads/mppsc-prelims-syllabus-english.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-lg bg-sky-600 px-4 py-2.5 text-sm font-bold text-white shadow-md transition hover:bg-sky-700"
@@ -139,7 +139,7 @@ export default async function MppscPrelimsSyllabusPage() {
                 📥 MPPSC Prelims Syllabus (English PDF)
               </a>
               <a
-                href="/downloads/mppsc-mains-syllabus-in-hindi.pdf"
+                href="/downloads/mppsc-mains-syllabus-hindi.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-lg bg-emerald-600 px-4 py-2.5 text-sm font-bold text-white shadow-md transition hover:bg-emerald-700"

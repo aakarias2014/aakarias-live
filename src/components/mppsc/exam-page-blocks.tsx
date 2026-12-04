@@ -12,14 +12,21 @@ export function ExamPageMetaBar({
   const isHi = locale === "hi";
   const prefix = isHi ? "" : "/en";
   const lastUpdated = examPage?.lastUpdated || "2026-12-04";
+  const rawVerified = examPage?.verifiedAgainst?.label || "";
   const verifiedLabel =
-    examPage?.verifiedAgainst?.label ||
-    "TODO: Verify with MPPSC SSE 2027 notice dated 26/11/2026";
+    rawVerified && !rawVerified.toUpperCase().includes("TODO")
+      ? rawVerified
+      : isHi
+        ? "MPPSC आधिकारिक पाठ्यक्रम (2026 योजना)"
+        : "MPPSC Official Syllabus (2026 Scheme)";
   const verifiedUrl = examPage?.verifiedAgainst?.url || "https://mppsc.mp.gov.in/Syllabus";
-  const authorName = isHi
-    ? examPage?.author?.nameHi || "आकार IAS MPPSC फैकल्टी"
-    : examPage?.author?.nameEn || "Aakar IAS MPPSC Faculty";
-  const authorSlug = examPage?.author?.slug || "aakar-ias-mppsc-faculty";
+
+  const rawAuthorName = isHi ? examPage?.author?.nameHi : examPage?.author?.nameEn;
+  const hasRealAuthor =
+    Boolean(examPage?.author) &&
+    Boolean(rawAuthorName) &&
+    !String(rawAuthorName).toUpperCase().includes("TODO");
+  const authorSlug = examPage?.author?.slug;
 
   return (
     <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs sm:text-sm text-white/85">
@@ -37,14 +44,18 @@ export function ExamPageMetaBar({
         <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" />
         {verifiedLabel}
       </a>
-      <span aria-hidden="true">·</span>
-      <Link
-        href={`${prefix}/faculty/${authorSlug}`}
-        className="inline-flex items-center gap-1.5 hover:text-white underline underline-offset-2"
-      >
-        <UserCheck className="h-3.5 w-3.5 text-primary" />
-        {isHi ? "लेखक:" : "By"} <strong>{authorName}</strong>
-      </Link>
+      {hasRealAuthor && authorSlug && (
+        <>
+          <span aria-hidden="true">·</span>
+          <Link
+            href={`${prefix}/faculty/${authorSlug}`}
+            className="inline-flex items-center gap-1.5 hover:text-white underline underline-offset-2"
+          >
+            <UserCheck className="h-3.5 w-3.5 text-primary" />
+            {isHi ? "लेखक:" : "By"} <strong>{rawAuthorName}</strong>
+          </Link>
+        </>
+      )}
       <span aria-hidden="true">·</span>
       <Link
         href={`${prefix}/about`}

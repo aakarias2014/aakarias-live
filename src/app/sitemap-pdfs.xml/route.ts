@@ -5,19 +5,19 @@ export const revalidate = 3600;
 
 const PDF_URLS = [
   {
-    loc: `${siteConfig.url}/downloads/mppsc-prelims-syllabus-in-hindi.pdf`,
+    loc: `${siteConfig.url}/downloads/mppsc-prelims-syllabus-hindi.pdf`,
     lastmod: "2026-12-04",
   },
   {
-    loc: `${siteConfig.url}/downloads/mppsc-prelims-syllabus-in-english.pdf`,
+    loc: `${siteConfig.url}/downloads/mppsc-prelims-syllabus-english.pdf`,
     lastmod: "2026-12-04",
   },
   {
-    loc: `${siteConfig.url}/downloads/mppsc-mains-syllabus-in-hindi.pdf`,
+    loc: `${siteConfig.url}/downloads/mppsc-mains-syllabus-hindi.pdf`,
     lastmod: "2026-12-04",
   },
   {
-    loc: `${siteConfig.url}/downloads/mppsc-mains-syllabus-in-english.pdf`,
+    loc: `${siteConfig.url}/downloads/mppsc-mains-syllabus-english.pdf`,
     lastmod: "2026-12-04",
   },
   {

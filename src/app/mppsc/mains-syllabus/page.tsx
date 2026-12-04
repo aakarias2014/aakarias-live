@@ -166,7 +166,7 @@ export default async function MppscMainsSyllabusPage() {
             </p>
             <div className="mt-6 flex flex-wrap gap-4">
               <a
-                href="/downloads/mppsc-mains-syllabus-in-hindi.pdf"
+                href="/downloads/mppsc-mains-syllabus-hindi.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-lg bg-primary px-5 py-3 text-sm font-bold text-primary-foreground shadow-md transition hover:bg-primary/90"
@@ -174,7 +174,7 @@ export default async function MppscMainsSyllabusPage() {
                 📄 MPPSC Mains Syllabus PDF (Hindi) देखें / View
               </a>
               <a
-                href="/downloads/mppsc-mains-syllabus-in-english.pdf"
+                href="/downloads/mppsc-mains-syllabus-english.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-lg bg-white/10 px-5 py-3 text-sm font-bold text-white border border-white/20 transition hover:bg-white/20"
