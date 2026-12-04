@@ -99,6 +99,17 @@ const nextConfig: NextConfig = {
         destination: "/general-awareness",
         permanent: true,
       },
+      // ─── Evergreen MPPSC Syllabus 301 Redirects ─────────────────────────
+      {
+        source: "/mppsc/syllabus-2026",
+        destination: "/mppsc/syllabus",
+        permanent: true,
+      },
+      {
+        source: "/en/mppsc/syllabus-2026",
+        destination: "/en/mppsc/syllabus",
+        permanent: true,
+      },
       // ─── High Intent English Mirror Landing Page 301 Redirects ───────
       {
         source: "/en/best-mppsc-coaching-in-indore",

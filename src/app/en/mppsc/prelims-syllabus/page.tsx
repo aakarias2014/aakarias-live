@@ -110,7 +110,7 @@ export default function EnMppscPrelimsSyllabusPage() {
           <Breadcrumb
             items={[
               { name: "MPPSC", href: "/en/mppsc" },
-              { name: "Syllabus 2026", href: "/en/mppsc/syllabus-2026" },
+              { name: "Syllabus", href: "/en/mppsc/syllabus" },
               { name: "Prelims Syllabus" },
             ]}
           />

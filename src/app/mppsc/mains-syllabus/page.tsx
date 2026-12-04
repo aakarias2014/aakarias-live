@@ -179,7 +179,7 @@ export default function MppscMainsSyllabusPage() {
           <Breadcrumb
             items={[
               { name: "MPPSC", href: "/mppsc" },
-              { name: "Syllabus 2026", href: "/mppsc/syllabus-2026" },
+              { name: "Syllabus", href: "/mppsc/syllabus" },
               { name: "Mains Syllabus" },
             ]}
           />
@@ -1107,7 +1107,7 @@ export default function MppscMainsSyllabusPage() {
                   <tr>
                     <td>MPPSC Full Syllabus (Prelims + Mains + Interview)</td>
                     <td>
-                      <Link href="/mppsc/syllabus-2026" className="text-primary">
+                      <Link href="/mppsc/syllabus" className="text-primary">
                         पूरा सिलेबस देखें →
                       </Link>
                     </td>

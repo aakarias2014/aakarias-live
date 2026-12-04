@@ -143,7 +143,7 @@ export default function MppscPrelimsSyllabusPage() {
           <Breadcrumb
             items={[
               { name: "MPPSC", href: "/mppsc" },
-              { name: "Syllabus 2026", href: "/mppsc/syllabus-2026" },
+              { name: "Syllabus", href: "/mppsc/syllabus" },
               { name: "Prelims Syllabus" },
             ]}
           />
@@ -236,7 +236,7 @@ export default function MppscPrelimsSyllabusPage() {
             <h2>संबंधित संसाधन</h2>
             <ul>
               <li><Link href="/mppsc/mains-syllabus" className="text-primary">MPPSC Mains Syllabus 2026 (Paper 1-6)</Link></li>
-              <li><Link href="/mppsc/syllabus-2026" className="text-primary">MPPSC Master Syllabus (Prelims + Mains)</Link></li>
+              <li><Link href="/mppsc/syllabus" className="text-primary">MPPSC Master Syllabus (Prelims + Mains)</Link></li>
               <li><Link href="/mppsc/previous-year-papers" className="text-primary">MPPSC Prelims Solved PYQ Download</Link></li>
             </ul>
           </div>

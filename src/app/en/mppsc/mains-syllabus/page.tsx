@@ -151,7 +151,7 @@ export default function EnMppscMainsSyllabusPage() {
           <Breadcrumb
             items={[
               { name: "MPPSC", href: "/en/mppsc" },
-              { name: "Syllabus 2026", href: "/en/mppsc/syllabus-2026" },
+              { name: "Syllabus", href: "/en/mppsc/syllabus" },
               { name: "Mains Syllabus" },
             ]}
           />
@@ -422,7 +422,7 @@ export default function EnMppscMainsSyllabusPage() {
             <h2>Essential Links & Resources</h2>
             <ul>
               <li><Link href="/mppsc/mains-syllabus" className="text-primary">MPPSC Mains Syllabus in Hindi (हिंदी माध्यम)</Link></li>
-              <li><Link href="/en/mppsc/syllabus-2026" className="text-primary">MPPSC Prelims & Mains Master Syllabus 2026</Link></li>
+              <li><Link href="/en/mppsc/syllabus" className="text-primary">MPPSC Prelims & Mains Master Syllabus</Link></li>
               <li><Link href="/mppsc-mains-books" className="text-primary">Recommended Books for MPPSC Mains</Link></li>
               <li><Link href="/mppsc/previous-year-papers" className="text-primary">Download MPPSC PYQs (2014-2025)</Link></li>
               <li><Link href="/test-series" className="text-primary">Aakar IAS MPPSC Mains Test Series</Link></li>

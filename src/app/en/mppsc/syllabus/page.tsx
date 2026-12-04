@@ -19,7 +19,7 @@ export const metadata: Metadata = buildMetadata({
   title: "MPPSC Syllabus 2026: Prelims & Mains Full Exam Pattern PDF | Aakar IAS",
   description:
     "Official MPPSC Syllabus 2026 in English PDF Download: Complete exam pattern & syllabus for Prelims (Paper 1 & 2 CSAT) and Mains (Papers 1 to 6). Free PDF download.",
-  path: "/en/mppsc/syllabus-2026",
+  path: "/en/mppsc/syllabus",
   locale: "en",
   keywords: [
     "mppsc syllabus 2026",
@@ -115,7 +115,7 @@ export default async function EnMppscSyllabus2026Page() {
     );
   }
 
-  const pageUrl = `${siteConfig.url}/en/mppsc/syllabus-2026`;
+  const pageUrl = `${siteConfig.url}/en/mppsc/syllabus`;
 
   const breadcrumb = breadcrumbJsonLd([
     { name: "Home", url: `${siteConfig.url}/en` },
@@ -140,7 +140,7 @@ export default async function EnMppscSyllabus2026Page() {
       "MPPSC exam pattern",
     ],
     inLanguage: "en-IN",
-    alternates: { hi: `${siteConfig.url}/mppsc/syllabus-2026`, en: pageUrl },
+    alternates: { hi: `${siteConfig.url}/mppsc/syllabus`, en: pageUrl },
   });
 
   return (

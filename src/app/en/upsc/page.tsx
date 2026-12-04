@@ -71,7 +71,7 @@ export default function EnUpscComingSoonPage() {
             </Link>
           </Button>
           <Button size="lg" variant="outline" className="rounded-xl w-full sm:w-auto" asChild>
-            <Link href="/en/mppsc/syllabus-2026">
+            <Link href="/en/mppsc/syllabus">
               View MPPSC Syllabus
             </Link>
           </Button>

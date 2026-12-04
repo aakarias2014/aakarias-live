@@ -19,7 +19,7 @@ export const metadata: Metadata = buildMetadata({
   title: "MPPSC Syllabus 2026: Prelims & Mains Exam Pattern PDF | Aakar IAS",
   description:
     "MPPSC Syllabus 2026 PDF Download: आधिकारिक परीक्षा योजना, प्रारंभिक परीक्षा (GS 10 इकाइयाँ व CSAT) और मुख्य परीक्षा (Paper 1-6) का सम्पूर्ण पाठ्यक्रम। नि:शुल्क PDF डाउनलोड करें।",
-  path: "/mppsc/syllabus-2026",
+  path: "/mppsc/syllabus",
   keywords: [
     "mppsc syllabus 2026",
     "mppsc syllabus 2026 pdf",
@@ -118,7 +118,7 @@ export default async function MppscSyllabus2026Page() {
     );
   }
 
-  const pageUrl = `${siteConfig.url}/mppsc/syllabus-2026`;
+  const pageUrl = `${siteConfig.url}/mppsc/syllabus`;
 
   const breadcrumb = breadcrumbJsonLd([
     { name: "Home", url: siteConfig.url },
@@ -143,7 +143,7 @@ export default async function MppscSyllabus2026Page() {
       "MPPSC परीक्षा पैटर्न",
     ],
     inLanguage: "hi-IN",
-    alternates: { hi: pageUrl, en: `${siteConfig.url}/en/mppsc/syllabus-2026` },
+    alternates: { hi: pageUrl, en: `${siteConfig.url}/en/mppsc/syllabus` },
   });
 
   return (
