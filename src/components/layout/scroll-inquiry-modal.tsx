@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils";
 import { submitInquiry } from "@/actions/contact";
 import Link from "next/link";
 
-import type { OfferCourseItem } from "./scroll-inquiry-modal-wrapper";
+import type { OfferCourseItem } from "@/lib/sanity/popup-banner";
 
 type ScrollInquiryModalProps = {
   posterUrl?: string;
@@ -71,28 +71,32 @@ export function ScrollInquiryModal({
     return () => clearInterval(interval);
   }, [endDate]);
 
-  // Hide on studio/admin routes
-  const isExcluded = pathname.startsWith("/studio") || pathname.startsWith("/admin");
+  // Hide on studio/admin/content routes; never auto-open on mobile.
+  const isExcluded = (() => {
+    if (pathname.startsWith("/studio") || pathname.startsWith("/admin")) return true;
+    const clean = pathname.replace(/^\/en(?=\/|$)/, "") || "/";
+    if (clean === "/") return false;
+    if (clean.startsWith("/online-courses") || clean.startsWith("/offline-courses")) return false;
+    return true;
+  })();
 
-  // Scroll-triggered auto-open at ~40% scroll (once per session)
+  // Desktop-only exit-intent on homepage & course pages (never auto-open on mobile or content pages)
   useEffect(() => {
     if (isExcluded) return;
+    if (typeof window === "undefined" || window.innerWidth < 1024) return;
     const key = "aakar_scroll_modal_shown";
     if (sessionStorage.getItem(key)) return;
 
-    const handleScroll = () => {
-      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
-      if (scrollable <= 0) return;
-      const percent = window.scrollY / scrollable;
-      if (percent >= 0.35) {
+    const handleMouseLeave = (e: MouseEvent) => {
+      if (e.clientY <= 0) {
         setIsOpen(true);
         sessionStorage.setItem(key, "true");
-        window.removeEventListener("scroll", handleScroll);
+        document.removeEventListener("mouseleave", handleMouseLeave);
       }
     };
 
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    document.addEventListener("mouseleave", handleMouseLeave);
+    return () => document.removeEventListener("mouseleave", handleMouseLeave);
   }, [isExcluded]);
 
   // Lock body scroll when modal is open

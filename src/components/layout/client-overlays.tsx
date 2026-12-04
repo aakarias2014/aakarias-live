@@ -1,14 +1,16 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import type { PopupBannerResolved } from "@/lib/sanity/popup-banner";
+import { StickyCounsellingBar } from "@/components/layout/sticky-counselling-bar";
 
 const InquiryPopup = dynamic(
   () => import("@/components/layout/inquiry-popup").then((m) => m.InquiryPopup),
   { ssr: false }
 );
 
-const ScrollInquiryModalWrapper = dynamic(
-  () => import("@/components/layout/scroll-inquiry-modal-wrapper").then((m) => m.ScrollInquiryModalWrapper),
+const ScrollInquiryModal = dynamic(
+  () => import("@/components/layout/scroll-inquiry-modal").then((m) => m.ScrollInquiryModal),
   { ssr: false }
 );
 
@@ -19,14 +21,24 @@ const WhatsAppTracker = dynamic(
 
 /**
  * Client-side lazy overlays wrapper.
- * Defers loading of heavy popups and trackers to prevent main-thread hydration blocking.
+ * Receives pre-fetched popupBanner data from RootLayout so Sanity is never queried in a client loop.
  */
-export function ClientOverlays() {
+export function ClientOverlays({ bannerData }: { bannerData: PopupBannerResolved }) {
   return (
     <>
       <WhatsAppTracker />
       <InquiryPopup />
-      <ScrollInquiryModalWrapper />
+      <ScrollInquiryModal
+        posterUrl={bannerData.posterUrl}
+        posterAlt={bannerData.posterAlt}
+        offerBadge={bannerData.offerBadge}
+        offerDateText={bannerData.offerDateText}
+        endDate={bannerData.endDate}
+        phoneContact={bannerData.phoneContact}
+        whatsappContact={bannerData.whatsappContact}
+        offerCourses={bannerData.offerCourses}
+      />
+      <StickyCounsellingBar />
     </>
   );
 }

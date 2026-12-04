@@ -35,19 +35,35 @@ export function InquiryPopup() {
   const [errors, setErrors] = useState<{ name?: string; mobile?: string; consent?: string; customBatch?: string }>({});
 
   // Hide on Sanity Studio route
-  if (pathname.startsWith("/studio")) return null;
+  const isContentOrStudio = (() => {
+    if (pathname.startsWith("/studio") || pathname.startsWith("/admin")) return true;
+    const clean = pathname.replace(/^\/en(?=\/|$)/, "") || "/";
+    if (clean === "/") return false;
+    if (clean.startsWith("/online-courses") || clean.startsWith("/offline-courses")) return false;
+    return true;
+  })();
 
-  // Auto-open logic (only once per session, after 5 seconds)
+  // Never auto-open on mobile or on content pages (/mppsc/*, notes, current affairs, PYQ, static GK).
+  // On desktop homepage and course pages, trigger only on exit-intent (mouseleave at top).
   useEffect(() => {
+    if (isContentOrStudio) return;
+    if (typeof window === "undefined" || window.innerWidth < 1024) return;
     const hasShown = sessionStorage.getItem("aakar_inquiry_shown");
-    if (!hasShown) {
-      const timer = setTimeout(() => {
+    if (hasShown) return;
+
+    const handleMouseLeave = (e: MouseEvent) => {
+      if (e.clientY <= 0) {
         setIsOpen(true);
         sessionStorage.setItem("aakar_inquiry_shown", "true");
-      }, 5000);
-      return () => clearTimeout(timer);
-    }
-  }, []);
+        document.removeEventListener("mouseleave", handleMouseLeave);
+      }
+    };
+
+    document.addEventListener("mouseleave", handleMouseLeave);
+    return () => document.removeEventListener("mouseleave", handleMouseLeave);
+  }, [isContentOrStudio]);
+
+  if (pathname.startsWith("/studio")) return null;
 
   const handleInterestToggle = (interest: string) => {
     if (interests.includes(interest)) {
