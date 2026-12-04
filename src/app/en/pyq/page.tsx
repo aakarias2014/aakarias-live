@@ -144,7 +144,7 @@ export default async function EnglishPyqPage({ searchParams }: Props) {
                   Study Material
                 </Link>
                 <Link
-                  href={exam === "MPPSC" ? "/en/mppsc/syllabus-2026" : "/en/upsc/syllabus"}
+                  href={exam === "MPPSC" ? "/en/mppsc/syllabus" : "/en/upsc/syllabus"}
                   className="pb-3 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors relative"
                 >
                   Syllabus

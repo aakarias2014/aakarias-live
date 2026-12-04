@@ -39,7 +39,7 @@ export default async function MppscPage() {
   ]);
 
   const quickLinks = [
-    { href: "/mppsc/syllabus-2026", title: "MPPSC Syllabus 2026 PDF", desc: "Complete 2026 exam plan & master syllabus" },
+    { href: "/mppsc/syllabus", title: "MPPSC Syllabus 2026-27 PDF", desc: "Complete exam plan & master syllabus" },
     { href: "/mppsc/prelims-syllabus", title: "MPPSC Prelims Syllabus 2026 PDF", desc: "10 Units GS Paper 1 & CSAT breakdown" },
     { href: "/mppsc/mains-syllabus", title: "MPPSC Mains Syllabus 2026 PDF", desc: "Paper 1 to 6 complete descriptive syllabus" },
     { href: "/mppsc/previous-year-papers", title: "MPPSC Previous Year Papers", desc: "2014-2025 Solved PYQs PDF" },

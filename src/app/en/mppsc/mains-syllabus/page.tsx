@@ -12,6 +12,13 @@ import {
   jsonLdGraph,
 } from "@/lib/seo/jsonld";
 import { siteConfig } from "@/lib/site-config";
+import { getContentRepository } from "@/lib/content/content-repository";
+import { InlineCounsellingCta } from "@/components/mppsc/inline-counselling-cta";
+import {
+  ExamPageMetaBar,
+  ExamPageSummaryAndFacts,
+  ExamPageChangelog,
+} from "@/components/mppsc/exam-page-blocks";
 import {
   Accordion,
   AccordionItem,
@@ -20,28 +27,31 @@ import {
 } from "@/components/ui/accordion";
 
 /* ─── SEO Metadata ────────────────────────────────────────────────────────── */
-export const metadata: Metadata = buildMetadata({
-  title:
-    "MPPSC Mains Syllabus 2026 PDF in English (Paper 1-6) | Aakar IAS",
-  description:
-    "Official MPPSC Mains Syllabus 2026 in English PDF Download: Complete subject-wise breakdown for GS Paper 1, 2, 3, 4, Hindi & Essay. Free syllabus PDF download.",
-  path: "/en/mppsc/mains-syllabus",
-  locale: "en",
-  keywords: [
-    "mppsc mains syllabus 2026",
-    "mppsc mains syllabus 2026 pdf",
-    "mppsc mains syllabus in english",
-    "mppsc mains syllabus english pdf",
-    "mppsc mains syllabus",
-    "mppsc mains syllabus pdf download in english",
-    "MPPSC Mains Exam Pattern PDF",
-    "MPPSC GS 1 2 3 4 Syllabus English PDF",
-  ],
-  type: "article",
-  publishedTime: "2026-01-10",
-  modifiedTime: new Date().toISOString().split("T")[0],
-  category: "MPPSC",
-});
+export async function generateMetadata(): Promise<Metadata> {
+  const repo = await getContentRepository();
+  const examPage = await repo.getExamPage("mppsc-mains-syllabus", "en");
+  return buildMetadata({
+    title: examPage?.seoTitle || "MPPSC Mains Syllabus 2026-27 PDF: Paper 1–6 Hindi & English",
+    description:
+      examPage?.metaDescription ||
+      "Official MPPSC Mains Syllabus 2026-27 in English PDF Download: Complete subject-wise breakdown for GS Paper 1, 2, 3, 4, Hindi & Essay.",
+    path: "/en/mppsc/mains-syllabus",
+    locale: "en",
+    keywords: examPage?.keywords?.length
+      ? examPage.keywords
+      : [
+          "mppsc mains syllabus",
+          "mppsc mains syllabus 2026-27",
+          "mppsc mains syllabus 2027",
+          "mppsc mains syllabus in english",
+          "MPPSC Mains Exam Pattern PDF",
+        ],
+    type: "article",
+    publishedTime: "2026-01-10",
+    modifiedTime: examPage?.lastUpdated || "2026-12-04",
+    category: "MPPSC",
+  });
+}
 
 /* ─── FAQ Data ─────────────────────────────────────────────────────────────── */
 const faqs = [
@@ -73,7 +83,9 @@ const faqs = [
 ];
 
 /* ─── Page Component ───────────────────────────────────────────────────────── */
-export default function EnMppscMainsSyllabusPage() {
+export default async function EnMppscMainsSyllabusPage() {
+  const repo = await getContentRepository();
+  const examPage = await repo.getExamPage("mppsc-mains-syllabus", "en");
   const pageUrl = `${siteConfig.url}/en/mppsc/mains-syllabus`;
 
   const breadcrumb = breadcrumbJsonLd([
@@ -125,7 +137,7 @@ export default function EnMppscMainsSyllabusPage() {
             </p>
             <div className="mt-6 flex flex-wrap gap-4">
               <a
-                href="/downloads/mppsc-mains-syllabus-in-english.pdf"
+                href="/downloads/mppsc-mains-syllabus-english.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-lg bg-primary px-5 py-3 text-sm font-bold text-primary-foreground shadow-md transition hover:bg-primary/90"
@@ -133,7 +145,7 @@ export default function EnMppscMainsSyllabusPage() {
                 📄 View Mains Syllabus PDF (English)
               </a>
               <a
-                href="/downloads/mppsc-mains-syllabus-in-hindi.pdf"
+                href="/downloads/mppsc-mains-syllabus-hindi.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-lg bg-white/10 px-5 py-3 text-sm font-bold text-white border border-white/20 transition hover:bg-white/20"
@@ -151,7 +163,7 @@ export default function EnMppscMainsSyllabusPage() {
           <Breadcrumb
             items={[
               { name: "MPPSC", href: "/en/mppsc" },
-              { name: "Syllabus 2026", href: "/en/mppsc/syllabus-2026" },
+              { name: "Syllabus", href: "/en/mppsc/syllabus" },
               { name: "Mains Syllabus" },
             ]}
           />
@@ -422,7 +434,7 @@ export default function EnMppscMainsSyllabusPage() {
             <h2>Essential Links & Resources</h2>
             <ul>
               <li><Link href="/mppsc/mains-syllabus" className="text-primary">MPPSC Mains Syllabus in Hindi (हिंदी माध्यम)</Link></li>
-              <li><Link href="/en/mppsc/syllabus-2026" className="text-primary">MPPSC Prelims & Mains Master Syllabus 2026</Link></li>
+              <li><Link href="/en/mppsc/syllabus" className="text-primary">MPPSC Prelims & Mains Master Syllabus</Link></li>
               <li><Link href="/mppsc-mains-books" className="text-primary">Recommended Books for MPPSC Mains</Link></li>
               <li><Link href="/mppsc/previous-year-papers" className="text-primary">Download MPPSC PYQs (2014-2025)</Link></li>
               <li><Link href="/test-series" className="text-primary">Aakar IAS MPPSC Mains Test Series</Link></li>

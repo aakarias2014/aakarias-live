@@ -12,6 +12,13 @@ import {
   jsonLdGraph,
 } from "@/lib/seo/jsonld";
 import { siteConfig } from "@/lib/site-config";
+import { getContentRepository } from "@/lib/content/content-repository";
+import { InlineCounsellingCta } from "@/components/mppsc/inline-counselling-cta";
+import {
+  ExamPageMetaBar,
+  ExamPageSummaryAndFacts,
+  ExamPageChangelog,
+} from "@/components/mppsc/exam-page-blocks";
 import {
   Accordion,
   AccordionItem,
@@ -20,27 +27,30 @@ import {
 } from "@/components/ui/accordion";
 
 /* ─── SEO Metadata ────────────────────────────────────────────────────────── */
-export const metadata: Metadata = buildMetadata({
-  title:
-    "MPPSC Mains Syllabus 2026 PDF in Hindi (Paper 1-6) | Aakar IAS",
-  description:
-    "MPPSC Mains Syllabus 2026 in Hindi PDF Download: मुख्य परीक्षा Paper 1 (इतिहास-भूगोल), Paper 2 (राजनीति-समाजशास्त्र), Paper 3, 4, 5 व 6 का सम्पूर्ण पाठ्यक्रम। आधिकारिक PDF डाउनलोड करें।",
-  path: "/mppsc/mains-syllabus",
-  keywords: [
-    "mppsc mains syllabus 2026",
-    "mppsc mains syllabus 2026 pdf",
-    "mppsc mains syllabus in hindi",
-    "mppsc mains syllabus 2026 pdf download",
-    "mppsc mains syllabus",
-    "mppsc mains syllabus pdf",
-    "MPPSC मुख्य परीक्षा पाठ्यक्रम 2026",
-    "MPPSC Mains Paper 1 2 3 4 5 6 Syllabus PDF",
-  ],
-  type: "article",
-  publishedTime: "2026-01-10",
-  modifiedTime: new Date().toISOString().split("T")[0],
-  category: "MPPSC",
-});
+export async function generateMetadata(): Promise<Metadata> {
+  const repo = await getContentRepository();
+  const examPage = await repo.getExamPage("mppsc-mains-syllabus", "hi");
+  return buildMetadata({
+    title: examPage?.seoTitle || "MPPSC Mains Syllabus 2026-27 PDF: Paper 1–6 Hindi & English",
+    description:
+      examPage?.metaDescription ||
+      "MPPSC Mains Syllabus 2026-27 in Hindi PDF Download: मुख्य परीक्षा Paper 1–6 का सम्पूर्ण सिलेबस। आधिकारिक PDF डाउनलोड करें।",
+    path: "/mppsc/mains-syllabus",
+    keywords: examPage?.keywords?.length
+      ? examPage.keywords
+      : [
+          "mppsc mains syllabus",
+          "mppsc mains syllabus 2026-27",
+          "mppsc mains syllabus 2027",
+          "mppsc mains syllabus in hindi",
+          "MPPSC मुख्य परीक्षा सिलेबस",
+        ],
+    type: "article",
+    publishedTime: "2026-01-10",
+    modifiedTime: examPage?.lastUpdated || "2026-12-04",
+    category: "MPPSC",
+  });
+}
 
 /* ─── FAQ Data ─────────────────────────────────────────────────────────────── */
 const faqs = [
@@ -97,7 +107,9 @@ const faqs = [
 ];
 
 /* ─── Page Component ───────────────────────────────────────────────────────── */
-export default function MppscMainsSyllabusPage() {
+export default async function MppscMainsSyllabusPage() {
+  const repo = await getContentRepository();
+  const examPage = await repo.getExamPage("mppsc-mains-syllabus", "hi");
   const pageUrl = `${siteConfig.url}/mppsc/mains-syllabus`;
 
   const breadcrumb = breadcrumbJsonLd([
@@ -143,8 +155,9 @@ export default function MppscMainsSyllabusPage() {
               MPPSC मुख्य परीक्षा 2026 PDF Download
             </span>
             <h1 className="mt-4 text-balance text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-5xl">
-              MPPSC Mains Syllabus 2026 PDF Download in Hindi (Paper 1-6)
+              {examPage?.h1 || "MPPSC Mains Syllabus 2026-27 (एमपीपीएससी मेन्स सिलेबस): Paper 1–6 Complete PDF"}
             </h1>
+            <ExamPageMetaBar examPage={examPage} locale="hi" />
             <p className="mt-4 text-pretty text-lg text-white/75">
               मध्यप्रदेश लोक सेवा आयोग (MPPSC) मुख्य परीक्षा 2026 का{" "}
               <strong>पूर्ण पाठ्यक्रम हिंदी में</strong> — 6 प्रश्नपत्र, 1500 अंक,
@@ -153,7 +166,7 @@ export default function MppscMainsSyllabusPage() {
             </p>
             <div className="mt-6 flex flex-wrap gap-4">
               <a
-                href="/downloads/mppsc-mains-syllabus-in-hindi.pdf"
+                href="/downloads/mppsc-mains-syllabus-hindi.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-lg bg-primary px-5 py-3 text-sm font-bold text-primary-foreground shadow-md transition hover:bg-primary/90"
@@ -161,7 +174,7 @@ export default function MppscMainsSyllabusPage() {
                 📄 MPPSC Mains Syllabus PDF (Hindi) देखें / View
               </a>
               <a
-                href="/downloads/mppsc-mains-syllabus-in-english.pdf"
+                href="/downloads/mppsc-mains-syllabus-english.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-lg bg-white/10 px-5 py-3 text-sm font-bold text-white border border-white/20 transition hover:bg-white/20"
@@ -179,7 +192,7 @@ export default function MppscMainsSyllabusPage() {
           <Breadcrumb
             items={[
               { name: "MPPSC", href: "/mppsc" },
-              { name: "Syllabus 2026", href: "/mppsc/syllabus-2026" },
+              { name: "Syllabus", href: "/mppsc/syllabus" },
               { name: "Mains Syllabus" },
             ]}
           />
@@ -1107,7 +1120,7 @@ export default function MppscMainsSyllabusPage() {
                   <tr>
                     <td>MPPSC Full Syllabus (Prelims + Mains + Interview)</td>
                     <td>
-                      <Link href="/mppsc/syllabus-2026" className="text-primary">
+                      <Link href="/mppsc/syllabus" className="text-primary">
                         पूरा सिलेबस देखें →
                       </Link>
                     </td>

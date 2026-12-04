@@ -221,7 +221,9 @@ export interface ArticleJsonLdInput {
   image: string;
   datePublished: string;
   dateModified?: string;
-  authorName: string;
+  authorName?: string;
+  authorUrl?: string;
+  authorSameAs?: string[];
   publisherName?: string;
   keywords?: string[];
   inLanguage?: string;
@@ -238,9 +240,18 @@ export function articleJsonLd(input: ArticleJsonLdInput): JsonLd {
     dateModified: input.dateModified ?? input.datePublished,
     inLanguage: input.inLanguage ?? "hi-IN",
     keywords: input.keywords?.join(", "),
-    author: { "@type": "Person", name: input.authorName },
+    ...(input.authorName
+      ? {
+          author: {
+            "@type": "Person",
+            name: input.authorName,
+            ...(input.authorUrl ? { url: input.authorUrl } : {}),
+            ...(input.authorSameAs?.length ? { sameAs: input.authorSameAs } : {}),
+          },
+        }
+      : {}),
     publisher: {
-      "@type": "Organization",
+      "@type": "EducationalOrganization",
       name: input.publisherName ?? siteConfig.name,
       logo: { "@type": "ImageObject", url: `${siteConfig.url}/logo.png` },
     },

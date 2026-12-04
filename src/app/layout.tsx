@@ -14,6 +14,7 @@ import { GoogleAnalytics } from "@/components/analytics/google-analytics";
 import { MicrosoftClarity } from "@/components/analytics/microsoft-clarity";
 import { siteConfig } from "@/lib/site-config";
 import { ClientOverlays } from "@/components/layout/client-overlays";
+import { getPopupBanner } from "@/lib/sanity/popup-banner";
 
 const inter = Inter({
   variable: "--font-sans",
@@ -97,11 +98,12 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const bannerData = await getPopupBanner();
   return (
     <html
       lang="hi"
@@ -128,7 +130,7 @@ export default function RootLayout({
             <main className="flex-1 pb-16 lg:pb-0">{children}</main>
             <SiteFooter />
             <MobileBottomBar />
-            <ClientOverlays />
+            <ClientOverlays bannerData={bannerData} />
           </LanguageProvider>
         </ThemeProvider>
       </body>

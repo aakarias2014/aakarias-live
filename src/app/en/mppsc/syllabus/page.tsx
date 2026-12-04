@@ -4,6 +4,12 @@ import { buildMetadata } from "@/lib/seo/metadata";
 import { Container } from "@/components/layout/container";
 import { Section } from "@/components/layout/section";
 import { Breadcrumb } from "@/components/content/breadcrumb";
+import { InlineCounsellingCta } from "@/components/mppsc/inline-counselling-cta";
+import {
+  ExamPageMetaBar,
+  ExamPageSummaryAndFacts,
+  ExamPageChangelog,
+} from "@/components/mppsc/exam-page-blocks";
 import { JsonLd } from "@/components/seo/json-ld";
 import { breadcrumbJsonLd, articleJsonLd, faqJsonLd, jsonLdGraph } from "@/lib/seo/jsonld";
 import { siteConfig } from "@/lib/site-config";
@@ -15,27 +21,32 @@ import {
   AccordionContent,
 } from "@/components/ui/accordion";
 
-export const metadata: Metadata = buildMetadata({
-  title: "MPPSC Syllabus 2026: Prelims & Mains Full Exam Pattern PDF | Aakar IAS",
-  description:
-    "Official MPPSC Syllabus 2026 in English PDF Download: Complete exam pattern & syllabus for Prelims (Paper 1 & 2 CSAT) and Mains (Papers 1 to 6). Free PDF download.",
-  path: "/en/mppsc/syllabus-2026",
-  locale: "en",
-  keywords: [
-    "mppsc syllabus 2026",
-    "mppsc syllabus 2026 pdf",
-    "mppsc syllabus 2026 english",
-    "mppsc prelims syllabus 2026",
-    "mppsc mains syllabus 2026",
-    "mppsc syllabus pdf download",
-    "MPPSC State Service Exam Pattern 2026",
-    "mppsc syllabus",
-  ],
-  type: "article",
-  publishedTime: "2026-01-05",
-  modifiedTime: new Date().toISOString().split("T")[0],
-  category: "MPPSC",
-});
+export async function generateMetadata(): Promise<Metadata> {
+  const repo = await getContentRepository();
+  const examPage = await repo.getExamPage("mppsc-syllabus", "en");
+  return buildMetadata({
+    title: examPage?.seoTitle || "MPPSC Syllabus 2026-27: Prelims & Mains Exam Pattern + Hindi/English PDF",
+    description:
+      examPage?.metaDescription ||
+      "Official MPPSC Syllabus 2026-27 in English PDF Download: Complete exam pattern & syllabus for Prelims (Paper 1 & 2 CSAT) and Mains (Papers 1 to 6).",
+    path: "/en/mppsc/syllabus",
+    locale: "en",
+    keywords: examPage?.keywords?.length
+      ? examPage.keywords
+      : [
+          "mppsc syllabus",
+          "mppsc syllabus 2026-27",
+          "mppsc syllabus 2027",
+          "mppsc prelims syllabus",
+          "mppsc mains syllabus",
+          "mppsc syllabus pdf download",
+        ],
+    type: "article",
+    publishedTime: "2026-01-05",
+    modifiedTime: examPage?.lastUpdated || "2026-12-04",
+    category: "MPPSC",
+  });
+}
 
 const faqsEn = [
   {
@@ -67,7 +78,10 @@ const faqsEn = [
 
 export default async function EnMppscSyllabus2026Page() {
   const repo = await getContentRepository();
-  const syllabus = await repo.getSyllabusPage("syllabus-2026", "en");
+  const [syllabus, examPage] = await Promise.all([
+    repo.getSyllabusPage("syllabus-2026", "en"),
+    repo.getExamPage("mppsc-syllabus", "en"),
+  ]);
 
   if (syllabus && syllabus.papers) {
     return (
@@ -115,7 +129,7 @@ export default async function EnMppscSyllabus2026Page() {
     );
   }
 
-  const pageUrl = `${siteConfig.url}/en/mppsc/syllabus-2026`;
+  const pageUrl = `${siteConfig.url}/en/mppsc/syllabus`;
 
   const breadcrumb = breadcrumbJsonLd([
     { name: "Home", url: `${siteConfig.url}/en` },
@@ -123,25 +137,39 @@ export default async function EnMppscSyllabus2026Page() {
     { name: "Syllabus 2026", url: pageUrl },
   ]);
 
-  const article = articleJsonLd({
-    title: "MPPSC State Service Examination 2026 – Exam Plan & Complete Syllabus",
-    description:
-      "Official MPPSC State Service Exam 2026 pattern and full syllabus for Prelims, Mains, and Interview.",
-    url: pageUrl,
-    image: `${siteConfig.url}/api/og?title=MPPSC+Syllabus+2026&category=MPPSC&lang=en&type=article`,
-    datePublished: "2026-01-05",
-    authorName: "Aakar IAS",
-    keywords: [
-      "MPPSC 2026",
-      "MP State Service Exam",
-      "MPPSC syllabus",
-      "MPPSC prelims",
-      "MPPSC mains",
-      "MPPSC exam pattern",
-    ],
-    inLanguage: "en-IN",
-    alternates: { hi: `${siteConfig.url}/mppsc/syllabus-2026`, en: pageUrl },
-  });
+  const realAuthor =
+    examPage?.author && !String(examPage.author.nameEn || "").toUpperCase().includes("TODO")
+      ? examPage.author
+      : undefined;
+
+  const article = {
+    ...articleJsonLd({
+      title: examPage?.h1 || "MPPSC Syllabus 2026-27: Prelims & Mains Exam Pattern + Hindi/English PDF",
+      description:
+        examPage?.metaDescription ||
+        "Official MPPSC State Service Exam pattern and full syllabus for Prelims, Mains, and Interview.",
+      url: pageUrl,
+      image: `${siteConfig.url}/api/og?title=MPPSC+Syllabus+2026-27&category=MPPSC&lang=en&type=article`,
+      datePublished: "2026-01-05",
+      dateModified: examPage?.lastUpdated || "2026-12-04",
+      authorName: realAuthor?.nameEn,
+      authorUrl: realAuthor?.slug ? `${siteConfig.url}/en/faculty/${realAuthor.slug}` : undefined,
+      authorSameAs: realAuthor?.sameAs,
+      keywords: examPage?.keywords?.length
+        ? examPage.keywords
+        : [
+            "MPPSC Syllabus 2026-27",
+            "MPPSC Syllabus 2027",
+            "MP State Service Exam",
+            "MPPSC Prelims",
+            "MPPSC Mains",
+          ],
+      inLanguage: "en-IN",
+      alternates: { hi: `${siteConfig.url}/mppsc/syllabus`, en: pageUrl },
+    }),
+    citation: "https://mppsc.mp.gov.in/Syllabus",
+    about: { "@type": "Thing", name: "MPPSC State Service Examination" },
+  };
 
   return (
     <>
@@ -151,17 +179,18 @@ export default async function EnMppscSyllabus2026Page() {
         <Container size="wide" className="relative py-16 sm:py-20">
           <div className="max-w-3xl">
             <span className="inline-block rounded-full bg-primary/15 px-4 py-1 text-sm font-semibold text-primary">
-              MPPSC Syllabus 2026
+              MPPSC Syllabus 2026-27
             </span>
             <h1 className="mt-4 text-balance text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-5xl">
-              MPPSC Syllabus 2026: Complete Exam Pattern &amp; Syllabus (Prelims &amp; Mains PDF)
+              {examPage?.h1 || "MPPSC Syllabus 2026-27: Prelims & Mains Exam Pattern + Hindi/English PDF"}
             </h1>
+            <ExamPageMetaBar examPage={examPage} locale="en" />
             <p className="mt-4 text-pretty text-lg text-white/75">
               Official Madhya Pradesh Public Service Commission (MPPSC) examination scheme — Preliminary Exam (10 Units GS &amp; CSAT) and Mains Examination (Papers 1 to 6).
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <a
-                href="/downloads/mppsc-prelims-syllabus-in-english.pdf"
+                href="/downloads/mppsc-prelims-syllabus-english.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-lg bg-sky-600 px-4 py-2.5 text-sm font-bold text-white shadow-md transition hover:bg-sky-700"
@@ -169,7 +198,7 @@ export default async function EnMppscSyllabus2026Page() {
                 📥 MPPSC Prelims Syllabus (English PDF)
               </a>
               <a
-                href="/downloads/mppsc-prelims-syllabus-in-hindi.pdf"
+                href="/downloads/mppsc-prelims-syllabus-hindi.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-bold text-primary-foreground shadow-md transition hover:bg-primary/90"
@@ -177,7 +206,7 @@ export default async function EnMppscSyllabus2026Page() {
                 📥 MPPSC Prelims Syllabus (Hindi PDF)
               </a>
               <a
-                href="/downloads/mppsc-mains-syllabus-in-english.pdf"
+                href="/downloads/mppsc-mains-syllabus-english.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-bold text-white shadow-md transition hover:bg-indigo-700"
@@ -185,7 +214,7 @@ export default async function EnMppscSyllabus2026Page() {
                 📥 MPPSC Mains Syllabus (English PDF)
               </a>
               <a
-                href="/downloads/mppsc-mains-syllabus-in-hindi.pdf"
+                href="/downloads/mppsc-mains-syllabus-hindi.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-lg bg-emerald-600 px-4 py-2.5 text-sm font-bold text-white shadow-md transition hover:bg-emerald-700"
@@ -249,6 +278,7 @@ export default async function EnMppscSyllabus2026Page() {
       <Section>
         <Container size="narrow">
           <div className="prose prose-aakar dark:prose-invert max-w-none">
+            <ExamPageSummaryAndFacts examPage={examPage} locale="en" />
             {/* ───────────────────────────────────────────────────────────
                  Three stages overview
                 ─────────────────────────────────────────────────────────── */}
@@ -268,6 +298,8 @@ export default async function EnMppscSyllabus2026Page() {
                 <strong>Interview</strong>
               </li>
             </ol>
+
+            <InlineCounsellingCta locale="en" />
 
             <hr />
 
@@ -1952,7 +1984,7 @@ export default async function EnMppscSyllabus2026Page() {
             </p>
           </div>
           <Accordion type="single" collapsible className="w-full">
-            {faqsEn.map((f, i) => (
+            {(examPage?.faqs?.length ? examPage.faqs : faqsEn).map((f, i) => (
               <AccordionItem key={i} value={`faq-${i}`}>
                 <AccordionTrigger className="text-left text-base font-semibold">
                   {f.question}
@@ -1963,6 +1995,7 @@ export default async function EnMppscSyllabus2026Page() {
               </AccordionItem>
             ))}
           </Accordion>
+          <ExamPageChangelog examPage={examPage} locale="en" />
         </Container>
       </Section>
 
@@ -1970,7 +2003,7 @@ export default async function EnMppscSyllabus2026Page() {
         data={jsonLdGraph([
           breadcrumb,
           article,
-          faqJsonLd(faqsEn.map((f) => ({ question: f.question, answer: f.answer }))),
+          faqJsonLd((examPage?.faqs?.length ? examPage.faqs : faqsEn).map((f) => ({ question: f.question, answer: f.answer }))),
         ])}
       />
     </>

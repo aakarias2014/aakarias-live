@@ -99,6 +99,68 @@ const nextConfig: NextConfig = {
         destination: "/general-awareness",
         permanent: true,
       },
+      // ─── Evergreen MPPSC Syllabus 301 Redirects ─────────────────────────
+      {
+        source: "/mppsc/syllabus-2026",
+        destination: "/mppsc/syllabus",
+        permanent: true,
+      },
+      {
+        source: "/en/mppsc/syllabus-2026",
+        destination: "/en/mppsc/syllabus",
+        permanent: true,
+      },
+      // ─── Explicit MPPSC Syllabus PDF 301 Redirects (Zero Chains) ─────
+      {
+        source: "/pdf/mppsc-prelims-syllabus-in-hindi.pdf",
+        destination: "/downloads/mppsc-prelims-syllabus-hindi.pdf",
+        permanent: true,
+      },
+      {
+        source: "/downloads/mppsc-prelims-syllabus-in-hindi.pdf",
+        destination: "/downloads/mppsc-prelims-syllabus-hindi.pdf",
+        permanent: true,
+      },
+      {
+        source: "/pdf/mppsc-pre-syllabus-in-hindi.pdf",
+        destination: "/downloads/mppsc-prelims-syllabus-hindi.pdf",
+        permanent: true,
+      },
+      {
+        source: "/downloads/mppsc-pre-syllabus-in-hindi.pdf",
+        destination: "/downloads/mppsc-prelims-syllabus-hindi.pdf",
+        permanent: true,
+      },
+      {
+        source: "/pdf/mppsc-prelims-syllabus-in-english.pdf",
+        destination: "/downloads/mppsc-prelims-syllabus-english.pdf",
+        permanent: true,
+      },
+      {
+        source: "/downloads/mppsc-prelims-syllabus-in-english.pdf",
+        destination: "/downloads/mppsc-prelims-syllabus-english.pdf",
+        permanent: true,
+      },
+      {
+        source: "/pdf/mppsc-mains-syllabus-in-hindi.pdf",
+        destination: "/downloads/mppsc-mains-syllabus-hindi.pdf",
+        permanent: true,
+      },
+      {
+        source: "/downloads/mppsc-mains-syllabus-in-hindi.pdf",
+        destination: "/downloads/mppsc-mains-syllabus-hindi.pdf",
+        permanent: true,
+      },
+      {
+        source: "/pdf/mppsc-mains-syllabus-in-english.pdf",
+        destination: "/downloads/mppsc-mains-syllabus-english.pdf",
+        permanent: true,
+      },
+      {
+        source: "/downloads/mppsc-mains-syllabus-in-english.pdf",
+        destination: "/downloads/mppsc-mains-syllabus-english.pdf",
+        permanent: true,
+      },
       // ─── High Intent English Mirror Landing Page 301 Redirects ───────
       {
         source: "/en/best-mppsc-coaching-in-indore",
