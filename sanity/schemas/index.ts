@@ -1143,10 +1143,14 @@ export const faculty: SchemaTypeDefinition = defineType({
   title: "Faculty / Senior Mentor",
   type: "document",
   fields: [
+    defineField({ name: "slug", title: "Slug", type: "slug", options: { source: "nameEn" } }),
     defineField({ name: "nameHi", title: "Name (Hindi)", type: "string", validation: (r) => r.required() }),
     defineField({ name: "nameEn", title: "Name (English)", type: "string", validation: (r) => r.required() }),
     defineField({ name: "titleHi", title: "Title / Role (Hindi)", type: "string", validation: (r) => r.required() }),
     defineField({ name: "titleEn", title: "Title / Role (English)", type: "string", validation: (r) => r.required() }),
+    defineField({ name: "credentials", title: "Credentials / Experience", type: "string" }),
+    defineField({ name: "profileUrl", title: "Profile URL", type: "url" }),
+    defineField({ name: "sameAs", title: "SameAs URLs (LinkedIn / YouTube / X)", type: "array", of: [{ type: "url" }] }),
     defineField({ name: "descHi", title: "Description / Highlights (Hindi)", type: "text", rows: 3 }),
     defineField({ name: "descEn", title: "Description / Highlights (English)", type: "text", rows: 3 }),
     defineField({ name: "image", title: "Faculty Photo", type: "image", options: { hotspot: true } }),
@@ -1861,7 +1865,135 @@ export const homeNotice: SchemaTypeDefinition = defineType({
   },
 });
 
+export const examPage: SchemaTypeDefinition = defineType({
+  name: "examPage",
+  title: "Exam Syllabus Hub Page (Hybrid)",
+  type: "document",
+  fields: [
+    defineField({ name: "title", title: "Internal Title", type: "string", validation: (r) => r.required() }),
+    defineField({ name: "slug", title: "Slug", type: "slug", options: { source: "title" }, validation: (r) => r.required() }),
+    defineField({ name: "seoTitle", title: "SEO Title (HI)", type: "string" }),
+    defineField({ name: "seoTitleEn", title: "SEO Title (EN)", type: "string" }),
+    defineField({ name: "metaDescription", title: "Meta Description (HI)", type: "text", rows: 3 }),
+    defineField({ name: "metaDescriptionEn", title: "Meta Description (EN)", type: "text", rows: 3 }),
+    defineField({ name: "h1", title: "H1 Heading (HI)", type: "string" }),
+    defineField({ name: "h1En", title: "H1 Heading (EN)", type: "string" }),
+    defineField({ name: "summaryEn", title: "Summary (English, 40–60 words)", type: "text", rows: 3 }),
+    defineField({ name: "summaryHi", title: "Summary (Hindi, 40–60 words)", type: "text", rows: 3 }),
+    defineField({ name: "lastUpdated", title: "Last Updated", type: "date" }),
+    defineField({
+      name: "verifiedAgainst",
+      title: "Verified Against Official Notice",
+      type: "object",
+      fields: [
+        { name: "label", title: "Notice Label", type: "string" },
+        { name: "url", title: "Official Source URL", type: "url" },
+      ],
+    }),
+    defineField({
+      name: "author",
+      title: "Author / Faculty",
+      type: "reference",
+      to: [{ type: "faculty" }],
+    }),
+    defineField({
+      name: "keyFacts",
+      title: "Key Facts (<dl> Box)",
+      type: "array",
+      of: [
+        {
+          type: "object",
+          fields: [
+            { name: "label", title: "Label", type: "string" },
+            { name: "value", title: "Value", type: "string" },
+            { name: "sourceUrl", title: "Source URL", type: "url" },
+          ],
+        },
+      ],
+    }),
+    defineField({
+      name: "faqs",
+      title: "FAQs",
+      type: "array",
+      of: [
+        {
+          type: "object",
+          fields: [
+            { name: "question", title: "Question", type: "string" },
+            { name: "answer", title: "Answer", type: "text", rows: 3 },
+          ],
+        },
+      ],
+    }),
+    defineField({
+      name: "pdfs",
+      title: "Syllabus PDFs",
+      type: "array",
+      of: [
+        {
+          type: "object",
+          fields: [
+            { name: "title", title: "Title", type: "string" },
+            { name: "url", title: "Download Path / URL", type: "string" },
+            { name: "language", title: "Language (hi/en)", type: "string" },
+            { name: "file", title: "Sanity File (optional)", type: "file" },
+          ],
+        },
+      ],
+    }),
+    defineField({
+      name: "video",
+      title: "Explainer Video",
+      type: "object",
+      fields: [
+        { name: "youtubeId", title: "YouTube Video ID", type: "string" },
+        { name: "title", title: "Video Title", type: "string" },
+        { name: "uploadDate", title: "Upload Date", type: "date" },
+        { name: "chapters", title: "Chapters", type: "array", of: [{ type: "string" }] },
+      ],
+    }),
+    defineField({
+      name: "relatedLinks",
+      title: "Related Cluster Links",
+      type: "array",
+      of: [
+        {
+          type: "object",
+          fields: [
+            { name: "label", title: "Anchor Label", type: "string" },
+            { name: "href", title: "Internal Path", type: "string" },
+          ],
+        },
+      ],
+    }),
+    defineField({
+      name: "keywords",
+      title: "SEO Keywords (Hindi + English)",
+      type: "array",
+      of: [{ type: "string" }],
+    }),
+    defineField({
+      name: "changelog",
+      title: "Update History / Changelog",
+      type: "array",
+      of: [
+        {
+          type: "object",
+          fields: [
+            { name: "date", title: "Date", type: "date" },
+            { name: "change", title: "Change Summary", type: "string" },
+          ],
+        },
+      ],
+    }),
+  ],
+  preview: {
+    select: { title: "title", subtitle: "lastUpdated" },
+  },
+});
+
 export const schemaTypes: SchemaTypeDefinition[] = [
+  examPage,
   article,
   staticGk,
   editorial,

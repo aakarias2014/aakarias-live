@@ -5,6 +5,12 @@ import { buildMetadata } from "@/lib/seo/metadata";
 import { Container } from "@/components/layout/container";
 import { Section } from "@/components/layout/section";
 import { Breadcrumb } from "@/components/content/breadcrumb";
+import { InlineCounsellingCta } from "@/components/mppsc/inline-counselling-cta";
+import {
+  ExamPageMetaBar,
+  ExamPageSummaryAndFacts,
+  ExamPageChangelog,
+} from "@/components/mppsc/exam-page-blocks";
 import { JsonLd } from "@/components/seo/json-ld";
 import { breadcrumbJsonLd, articleJsonLd, faqJsonLd, jsonLdGraph } from "@/lib/seo/jsonld";
 import { siteConfig } from "@/lib/site-config";
@@ -15,30 +21,34 @@ import {
   AccordionContent,
 } from "@/components/ui/accordion";
 
-export const metadata: Metadata = buildMetadata({
-  title: "MPPSC Syllabus 2026: Prelims & Mains Exam Pattern PDF | Aakar IAS",
-  description:
-    "MPPSC Syllabus 2026 PDF Download: आधिकारिक परीक्षा योजना, प्रारंभिक परीक्षा (GS 10 इकाइयाँ व CSAT) और मुख्य परीक्षा (Paper 1-6) का सम्पूर्ण पाठ्यक्रम। नि:शुल्क PDF डाउनलोड करें।",
-  path: "/mppsc/syllabus",
-  keywords: [
-    "mppsc syllabus 2026",
-    "mppsc syllabus 2026 pdf",
-    "mppsc syllabus 2026 prelims",
-    "mppsc syllabus 2026 mains",
-    "mppsc prelims syllabus 2026",
-    "mppsc mains syllabus 2026",
-    "mppsc syllabus",
-    "mppsc syllabus 2026 pdf download",
-    "mppsc syllabus 2026 pdf in hindi",
-    "mppsc syllabus in hindi",
-    "MPPSC पाठ्यक्रम 2026",
-    "MPPSC परीक्षा पैटर्न",
-  ],
-  type: "article",
-  publishedTime: "2026-01-05",
-  modifiedTime: new Date().toISOString().split("T")[0],
-  category: "MPPSC",
-});
+export async function generateMetadata(): Promise<Metadata> {
+  const repo = await getContentRepository();
+  const examPage = await repo.getExamPage("mppsc-syllabus", "hi");
+  return buildMetadata({
+    title: examPage?.seoTitle || "MPPSC Syllabus 2026-27 (एमपीपीएससी सिलेबस): Prelims & Mains Exam Pattern PDF",
+    description:
+      examPage?.metaDescription ||
+      "MPPSC Syllabus 2026-27 PDF Download: प्रारंभिक परीक्षा (GS 10 इकाइयाँ व CSAT) और मुख्य परीक्षा (Paper 1-6) का सम्पूर्ण सिलेबस। नि:शुल्क PDF डाउनलोड करें।",
+    path: "/mppsc/syllabus",
+    keywords: examPage?.keywords?.length
+      ? examPage.keywords
+      : [
+          "mppsc syllabus",
+          "mppsc syllabus 2026-27",
+          "mppsc syllabus 2027",
+          "mppsc syllabus 2026 pdf",
+          "mppsc prelims syllabus",
+          "mppsc mains syllabus",
+          "mppsc syllabus in hindi",
+          "एमपीपीएससी सिलेबस",
+          "MPPSC परीक्षा पैटर्न",
+        ],
+    type: "article",
+    publishedTime: "2026-01-05",
+    modifiedTime: examPage?.lastUpdated || "2026-12-04",
+    category: "MPPSC",
+  });
+}
 
 const faqs = [
   {
@@ -70,7 +80,10 @@ const faqs = [
 
 export default async function MppscSyllabus2026Page() {
   const repo = await getContentRepository();
-  const syllabus = await repo.getSyllabusPage("syllabus-2026", "hi");
+  const [syllabus, examPage] = await Promise.all([
+    repo.getSyllabusPage("syllabus-2026", "hi"),
+    repo.getExamPage("mppsc-syllabus", "hi"),
+  ]);
 
   if (syllabus && syllabus.papers) {
     return (
@@ -126,25 +139,33 @@ export default async function MppscSyllabus2026Page() {
     { name: "Syllabus 2026", url: pageUrl },
   ]);
 
-  const article = articleJsonLd({
-    title: "मध्यप्रदेश राज्य सेवा परीक्षा 2026 – परीक्षा योजना एवं संपूर्ण पाठ्यक्रम",
-    description:
-      "MPPSC राज्य सेवा परीक्षा 2026 का पूर्ण पैटर्न एवं पाठ्यक्रम — प्रारंभिक, मुख्य एवं साक्षात्कार।",
-    url: pageUrl,
-    image: `${siteConfig.url}/api/og?title=MPPSC+Syllabus+2026&category=MPPSC&lang=hi&type=article`,
-    datePublished: "2026-01-05",
-    authorName: "आकार आईएएस",
-    keywords: [
-      "MPPSC 2026",
-      "राज्य सेवा परीक्षा",
-      "MPPSC पाठ्यक्रम",
-      "MPPSC प्रारंभिक",
-      "MPPSC मुख्य परीक्षा",
-      "MPPSC परीक्षा पैटर्न",
-    ],
-    inLanguage: "hi-IN",
-    alternates: { hi: pageUrl, en: `${siteConfig.url}/en/mppsc/syllabus` },
-  });
+  const article = {
+    ...articleJsonLd({
+      title: examPage?.h1 || "MPPSC Syllabus 2026-27 (एमपीपीएससी सिलेबस): Prelims & Mains Exam Pattern + Hindi/English PDF",
+      description:
+        examPage?.metaDescription ||
+        "MPPSC राज्य सेवा परीक्षा का पूर्ण पैटर्न एवं सिलेबस — प्रारंभिक, मुख्य एवं साक्षात्कार।",
+      url: pageUrl,
+      image: `${siteConfig.url}/api/og?title=MPPSC+Syllabus+2026-27&category=MPPSC&lang=hi&type=article`,
+      datePublished: "2026-01-05",
+      dateModified: examPage?.lastUpdated || "2026-12-04",
+      authorName: examPage?.author?.nameEn || "Aakar IAS MPPSC Faculty",
+      authorUrl: `${siteConfig.url}/faculty/${examPage?.author?.slug || "aakar-ias-mppsc-faculty"}`,
+      keywords: examPage?.keywords?.length
+        ? examPage.keywords
+        : [
+            "MPPSC Syllabus 2026-27",
+            "MPPSC Syllabus 2027",
+            "एमपीपीएससी सिलेबस",
+            "MPPSC Prelims",
+            "MPPSC Mains",
+          ],
+      inLanguage: "hi-IN",
+      alternates: { hi: pageUrl, en: `${siteConfig.url}/en/mppsc/syllabus` },
+    }),
+    citation: "https://mppsc.mp.gov.in/Syllabus",
+    about: { "@type": "Thing", name: "MPPSC State Service Examination" },
+  };
 
   return (
     <>
@@ -154,11 +175,12 @@ export default async function MppscSyllabus2026Page() {
         <Container size="wide" className="relative py-16 sm:py-20">
           <div className="max-w-3xl">
             <span className="inline-block rounded-full bg-primary/15 px-4 py-1 text-sm font-semibold text-primary">
-              MPPSC Syllabus 2026
+              MPPSC Syllabus 2026-27
             </span>
             <h1 className="mt-4 text-balance text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-5xl">
-              MPPSC Syllabus 2026: परीक्षा योजना एवं सम्पूर्ण पाठ्यक्रम (Prelims &amp; Mains PDF)
+              {examPage?.h1 || "MPPSC Syllabus 2026-27 (एमपीपीएससी सिलेबस): Prelims & Mains Exam Pattern + Hindi/English PDF"}
             </h1>
+            <ExamPageMetaBar examPage={examPage} locale="hi" />
             <p className="mt-4 text-pretty text-lg text-white/75">
               मध्यप्रदेश लोक सेवा आयोग (MPPSC) द्वारा जारी नवीनतम 2026 परीक्षा योजना — प्रारंभिक परीक्षा (GS 10 इकाइयाँ व CSAT) एवं मुख्य परीक्षा (Paper 1-6)।
             </p>
@@ -252,6 +274,7 @@ export default async function MppscSyllabus2026Page() {
       <Section>
         <Container size="narrow">
           <div className="prose prose-aakar dark:prose-invert max-w-none">
+            <ExamPageSummaryAndFacts examPage={examPage} locale="hi" />
             {/* ───────────────────────────────────────────────────────────
                  Three stages overview
                 ─────────────────────────────────────────────────────────── */}
@@ -269,6 +292,8 @@ export default async function MppscSyllabus2026Page() {
                 <strong>साक्षात्कार</strong>
               </li>
             </ol>
+
+            <InlineCounsellingCta locale="hi" />
 
             <hr />
 
@@ -1693,7 +1718,7 @@ export default async function MppscSyllabus2026Page() {
             </p>
           </div>
           <Accordion type="single" collapsible className="w-full">
-            {faqs.map((f, i) => (
+            {(examPage?.faqs?.length ? examPage.faqs : faqs).map((f, i) => (
               <AccordionItem key={i} value={`faq-${i}`}>
                 <AccordionTrigger className="text-left text-base font-semibold">
                   {f.question}
@@ -1704,6 +1729,7 @@ export default async function MppscSyllabus2026Page() {
               </AccordionItem>
             ))}
           </Accordion>
+          <ExamPageChangelog examPage={examPage} locale="hi" />
         </Container>
       </Section>
 
@@ -1711,7 +1737,7 @@ export default async function MppscSyllabus2026Page() {
         data={jsonLdGraph([
           breadcrumb,
           article,
-          faqJsonLd(faqs.map((f) => ({ question: f.question, answer: f.answer }))),
+          faqJsonLd((examPage?.faqs?.length ? examPage.faqs : faqs).map((f) => ({ question: f.question, answer: f.answer }))),
         ])}
       />
     </>

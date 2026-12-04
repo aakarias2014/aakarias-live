@@ -614,3 +614,65 @@ export interface OfflinePageConfig {
   brochureUrl: string | null;
 }
 
+export interface FacultyProfile {
+  id: string;
+  slug: string;
+  nameHi: string;
+  nameEn: string;
+  titleHi: string;
+  titleEn: string;
+  descHi?: string;
+  descEn?: string;
+  credentials?: string;
+  profileUrl?: string;
+  sameAs?: string[];
+  image?: string;
+  medium: "hindi" | "english";
+}
+
+export interface ExamPageKeyFact {
+  label: string;
+  value: string;
+  sourceUrl?: string;
+}
+
+export interface ExamPagePdf {
+  title: string;
+  url: string;
+  language?: string;
+}
+
+export interface ExamPageVideo {
+  youtubeId?: string;
+  title?: string;
+  uploadDate?: string;
+  chapters?: string[];
+}
+
+export interface ExamPageChangelog {
+  date: string;
+  change: string;
+}
+
+export interface ExamPage {
+  id: string;
+  slug: string;
+  title: string;
+  seoTitle?: string;
+  metaDescription?: string;
+  h1?: string;
+  summaryEn?: string;
+  summaryHi?: string;
+  lastUpdated?: string;
+  verifiedAgainst?: { label?: string; url?: string };
+  author?: FacultyProfile | null;
+  keyFacts: ExamPageKeyFact[];
+  faqs: FAQ[];
+  pdfs: ExamPagePdf[];
+  video?: ExamPageVideo | null;
+  relatedLinks: Array<{ label: string; href: string }>;
+  keywords: string[];
+  changelog: ExamPageChangelog[];
+}
+
+

@@ -38,6 +38,8 @@ import type {
   AboutPageConfig,
   NcertBook,
   HomeNotice,
+  ExamPage,
+  FacultyProfile,
 } from "@/lib/content/types";
 import type { Locale } from "@/lib/i18n/locales";
 import type { AdConfig } from "@/data/ads";
@@ -189,6 +191,12 @@ export interface ContentRepository {
 
   /** Fetch offline brochure PDF URL. */
   getOfflineBrochureUrl(): Promise<string | null>;
+
+  /** Fetch hybrid examPage metadata/keyFacts/FAQs/changelog from Sanity. */
+  getExamPage(slug: string, locale: Locale): Promise<ExamPage | null>;
+
+  /** Fetch public faculty/author profile by slug. */
+  getFacultyBySlug(slug: string): Promise<FacultyProfile | null>;
 }
 
 /**

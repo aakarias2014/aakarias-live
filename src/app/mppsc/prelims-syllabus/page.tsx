@@ -12,6 +12,13 @@ import {
   jsonLdGraph,
 } from "@/lib/seo/jsonld";
 import { siteConfig } from "@/lib/site-config";
+import { getContentRepository } from "@/lib/content/content-repository";
+import { InlineCounsellingCta } from "@/components/mppsc/inline-counselling-cta";
+import {
+  ExamPageMetaBar,
+  ExamPageSummaryAndFacts,
+  ExamPageChangelog,
+} from "@/components/mppsc/exam-page-blocks";
 import {
   Accordion,
   AccordionItem,
@@ -20,28 +27,31 @@ import {
 } from "@/components/ui/accordion";
 
 /* ─── SEO Metadata ────────────────────────────────────────────────────────── */
-export const metadata: Metadata = buildMetadata({
-  title:
-    "MPPSC Prelims Syllabus 2026 PDF in Hindi (10 Units) | Aakar IAS",
-  description:
-    "MPPSC Prelims Syllabus 2026 PDF Free Download in Hindi: 10 इकाइयों में Paper 1 (General Studies) व Paper 2 (CSAT)। नया परीक्षा पैटर्न, नेगेटिव मार्किंग व आधिकारिक PDF डाउनलोड करें।",
-  path: "/mppsc/prelims-syllabus",
-  keywords: [
-    "mppsc prelims syllabus 2026",
-    "mppsc prelims syllabus 2026 pdf",
-    "mppsc prelims syllabus 2026 pdf in hindi",
-    "mppsc prelims syllabus",
-    "mppsc pre syllabus 2026 pdf download",
-    "mppsc pre syllabus in hindi",
-    "mppsc syllabus 2026 pdf prelims",
-    "MPPSC प्रारंभिक परीक्षा सिलेबस 2026",
-    "mppsc prelims 10 units pdf",
-  ],
-  type: "article",
-  publishedTime: "2026-01-10",
-  modifiedTime: new Date().toISOString().split("T")[0],
-  category: "MPPSC",
-});
+export async function generateMetadata(): Promise<Metadata> {
+  const repo = await getContentRepository();
+  const examPage = await repo.getExamPage("mppsc-prelims-syllabus", "hi");
+  return buildMetadata({
+    title: examPage?.seoTitle || "MPPSC Prelims Syllabus 2026-27 PDF: GS 10 Units + CSAT (Hindi/English)",
+    description:
+      examPage?.metaDescription ||
+      "MPPSC Prelims Syllabus 2026-27 PDF Free Download in Hindi: 10 इकाइयों में Paper 1 (General Studies) व Paper 2 (CSAT)। नया परीक्षा पैटर्न, नेगेटिव मार्किंग व आधिकारिक PDF डाउनलोड करें।",
+    path: "/mppsc/prelims-syllabus",
+    keywords: examPage?.keywords?.length
+      ? examPage.keywords
+      : [
+          "mppsc prelims syllabus",
+          "mppsc prelims syllabus 2026-27",
+          "mppsc prelims syllabus 2027",
+          "mppsc prelims syllabus pdf in hindi",
+          "MPPSC प्रारंभिक परीक्षा सिलेबस",
+          "mppsc prelims 10 units pdf",
+        ],
+    type: "article",
+    publishedTime: "2026-01-10",
+    modifiedTime: examPage?.lastUpdated || "2026-12-04",
+    category: "MPPSC",
+  });
+}
 
 /* ─── FAQ Data ─────────────────────────────────────────────────────────────── */
 const faqs = [
@@ -67,7 +77,9 @@ const faqs = [
   },
 ];
 
-export default function MppscPrelimsSyllabusPage() {
+export default async function MppscPrelimsSyllabusPage() {
+  const repo = await getContentRepository();
+  const examPage = await repo.getExamPage("mppsc-prelims-syllabus", "hi");
   const pageUrl = `${siteConfig.url}/mppsc/prelims-syllabus`;
 
   const breadcrumb = breadcrumbJsonLd([
@@ -103,8 +115,9 @@ export default function MppscPrelimsSyllabusPage() {
               MPPSC Prelims 2026 PDF
             </span>
             <h1 className="mt-4 text-balance text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-5xl">
-              MPPSC Prelims Syllabus 2026 PDF in Hindi (10 Units GS &amp; CSAT)
+              {examPage?.h1 || "MPPSC Prelims Syllabus 2026-27 (एमपीपीएससी प्रारंभिक सिलेबस): GS 10 Units & CSAT PDF"}
             </h1>
+            <ExamPageMetaBar examPage={examPage} locale="hi" />
             <p className="mt-4 text-pretty text-lg text-white/75">
               मध्यप्रदेश राज्य सेवा प्रारंभिक परीक्षा (Prelims 2026) का <strong>10 इकाइयों में सम्पूर्ण पाठ्यक्रम हिंदी PDF</strong> — Paper 1 (General Studies) एवं Paper 2 (CSAT)।
             </p>
@@ -153,6 +166,8 @@ export default function MppscPrelimsSyllabusPage() {
       <Section>
         <Container size="narrow">
           <div className="prose prose-aakar dark:prose-invert max-w-none">
+            <ExamPageSummaryAndFacts examPage={examPage} locale="hi" />
+            <InlineCounsellingCta locale="hi" />
             <h2>1. प्रारंभिक परीक्षा — पैटर्न एवं अंक योजना</h2>
             <div className="overflow-x-auto">
               <table>

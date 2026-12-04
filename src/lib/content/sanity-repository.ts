@@ -41,6 +41,8 @@ import type {
   Publication,
   MediaRelease,
   SyllabusPage,
+  ExamPage,
+  FacultyProfile,
   Topper,
   TopperCopy,
   Ad,
@@ -2714,5 +2716,137 @@ export class SanityRepository implements ContentRepository {
       href: r.href || "/",
       hrefEn: r.hrefEn || r.href || "/",
     }));
+  }
+
+  async getExamPage(slug: string, locale: Locale): Promise<ExamPage | null> {
+    const isHi = locale === "hi";
+    const query = `*[_type == "examPage" && slug.current == $slug && !(_id in path("drafts.**"))][0]{
+      "id": _id,
+      "slug": slug.current,
+      title,
+      "seoTitle": ${isHi ? "coalesce(seoTitle, seoTitleEn)" : "coalesce(seoTitleEn, seoTitle)"},
+      "metaDescription": ${isHi ? "coalesce(metaDescription, metaDescriptionEn)" : "coalesce(metaDescriptionEn, metaDescription)"},
+      "h1": ${isHi ? "coalesce(h1, h1En)" : "coalesce(h1En, h1)"},
+      summaryEn,
+      summaryHi,
+      lastUpdated,
+      verifiedAgainst,
+      "author": author-> {
+        "id": _id,
+        "slug": coalesce(slug.current, _id),
+        nameHi,
+        nameEn,
+        titleHi,
+        titleEn,
+        descHi,
+        descEn,
+        credentials,
+        profileUrl,
+        sameAs,
+        "rawImage": image,
+        medium
+      },
+      keyFacts[]{ label, value, sourceUrl },
+      faqs[]{ question, answer },
+      pdfs[]{
+        title,
+        "url": coalesce(url, file.asset->url),
+        language
+      },
+      video,
+      relatedLinks[]{ label, href },
+      keywords,
+      changelog[]{ date, change }
+    }`;
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const raw = await sanityFetch<any>({
+      query,
+      params: { slug },
+      revalidate: REVALIDATE,
+      tags: [`examPage:${slug}`, "examPage"],
+    });
+    if (!raw) return null;
+
+    const rawAuthor = raw.author;
+    const author: FacultyProfile | null = rawAuthor
+      ? {
+          id: rawAuthor.id,
+          slug: rawAuthor.slug || rawAuthor.id,
+          nameHi: rawAuthor.nameHi || "आकार IAS फैकल्टी",
+          nameEn: rawAuthor.nameEn || "Aakar IAS Faculty",
+          titleHi: rawAuthor.titleHi || "वरिष्ठ MPPSC मेंटर",
+          titleEn: rawAuthor.titleEn || "Senior MPPSC Mentor",
+          descHi: rawAuthor.descHi,
+          descEn: rawAuthor.descEn,
+          credentials: rawAuthor.credentials,
+          profileUrl: rawAuthor.profileUrl,
+          sameAs: rawAuthor.sameAs,
+          image: rawAuthor.rawImage ? (imageUrl(rawAuthor.rawImage, { width: 400, quality: 85 }) ?? undefined) : undefined,
+          medium: String(rawAuthor.medium || "").toLowerCase().includes("english") ? "english" : "hindi",
+        }
+      : null;
+
+    return {
+      id: raw.id,
+      slug: raw.slug,
+      title: raw.title || "",
+      seoTitle: raw.seoTitle,
+      metaDescription: raw.metaDescription,
+      h1: raw.h1,
+      summaryEn: raw.summaryEn,
+      summaryHi: raw.summaryHi,
+      lastUpdated: raw.lastUpdated,
+      verifiedAgainst: raw.verifiedAgainst,
+      author,
+      keyFacts: Array.isArray(raw.keyFacts) ? raw.keyFacts : [],
+      faqs: Array.isArray(raw.faqs) ? raw.faqs : [],
+      pdfs: Array.isArray(raw.pdfs) ? raw.pdfs : [],
+      video: raw.video || null,
+      relatedLinks: Array.isArray(raw.relatedLinks) ? raw.relatedLinks : [],
+      keywords: Array.isArray(raw.keywords) ? raw.keywords : [],
+      changelog: Array.isArray(raw.changelog) ? raw.changelog : [],
+    };
+  }
+
+  async getFacultyBySlug(slug: string): Promise<FacultyProfile | null> {
+    const query = `*[_type == "faculty" && (slug.current == $slug || _id == $slug) && !(_id in path("drafts.**"))][0]{
+      "id": _id,
+      "slug": coalesce(slug.current, _id),
+      nameHi,
+      nameEn,
+      titleHi,
+      titleEn,
+      descHi,
+      descEn,
+      credentials,
+      profileUrl,
+      sameAs,
+      "rawImage": image,
+      medium
+    }`;
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const r = await sanityFetch<any>({
+      query,
+      params: { slug },
+      revalidate: REVALIDATE,
+      tags: ["faculties", `faculty:${slug}`],
+    });
+    if (!r) return null;
+
+    return {
+      id: r.id,
+      slug: r.slug || slug,
+      nameHi: r.nameHi || "आकार IAS फैकल्टी",
+      nameEn: r.nameEn || "Aakar IAS Faculty",
+      titleHi: r.titleHi || "वरिष्ठ MPPSC मेंटर",
+      titleEn: r.titleEn || "Senior MPPSC Mentor",
+      descHi: r.descHi,
+      descEn: r.descEn,
+      credentials: r.credentials,
+      profileUrl: r.profileUrl,
+      sameAs: r.sameAs,
+      image: r.rawImage ? (imageUrl(r.rawImage, { width: 600, quality: 90 }) ?? undefined) : undefined,
+      medium: String(r.medium || "").toLowerCase().includes("english") ? "english" : "hindi",
+    };
   }
 }

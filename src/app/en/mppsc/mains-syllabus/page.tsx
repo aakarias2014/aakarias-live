@@ -12,6 +12,13 @@ import {
   jsonLdGraph,
 } from "@/lib/seo/jsonld";
 import { siteConfig } from "@/lib/site-config";
+import { getContentRepository } from "@/lib/content/content-repository";
+import { InlineCounsellingCta } from "@/components/mppsc/inline-counselling-cta";
+import {
+  ExamPageMetaBar,
+  ExamPageSummaryAndFacts,
+  ExamPageChangelog,
+} from "@/components/mppsc/exam-page-blocks";
 import {
   Accordion,
   AccordionItem,
@@ -20,28 +27,31 @@ import {
 } from "@/components/ui/accordion";
 
 /* ─── SEO Metadata ────────────────────────────────────────────────────────── */
-export const metadata: Metadata = buildMetadata({
-  title:
-    "MPPSC Mains Syllabus 2026 PDF in English (Paper 1-6) | Aakar IAS",
-  description:
-    "Official MPPSC Mains Syllabus 2026 in English PDF Download: Complete subject-wise breakdown for GS Paper 1, 2, 3, 4, Hindi & Essay. Free syllabus PDF download.",
-  path: "/en/mppsc/mains-syllabus",
-  locale: "en",
-  keywords: [
-    "mppsc mains syllabus 2026",
-    "mppsc mains syllabus 2026 pdf",
-    "mppsc mains syllabus in english",
-    "mppsc mains syllabus english pdf",
-    "mppsc mains syllabus",
-    "mppsc mains syllabus pdf download in english",
-    "MPPSC Mains Exam Pattern PDF",
-    "MPPSC GS 1 2 3 4 Syllabus English PDF",
-  ],
-  type: "article",
-  publishedTime: "2026-01-10",
-  modifiedTime: new Date().toISOString().split("T")[0],
-  category: "MPPSC",
-});
+export async function generateMetadata(): Promise<Metadata> {
+  const repo = await getContentRepository();
+  const examPage = await repo.getExamPage("mppsc-mains-syllabus", "en");
+  return buildMetadata({
+    title: examPage?.seoTitle || "MPPSC Mains Syllabus 2026-27 PDF: Paper 1–6 Hindi & English",
+    description:
+      examPage?.metaDescription ||
+      "Official MPPSC Mains Syllabus 2026-27 in English PDF Download: Complete subject-wise breakdown for GS Paper 1, 2, 3, 4, Hindi & Essay.",
+    path: "/en/mppsc/mains-syllabus",
+    locale: "en",
+    keywords: examPage?.keywords?.length
+      ? examPage.keywords
+      : [
+          "mppsc mains syllabus",
+          "mppsc mains syllabus 2026-27",
+          "mppsc mains syllabus 2027",
+          "mppsc mains syllabus in english",
+          "MPPSC Mains Exam Pattern PDF",
+        ],
+    type: "article",
+    publishedTime: "2026-01-10",
+    modifiedTime: examPage?.lastUpdated || "2026-12-04",
+    category: "MPPSC",
+  });
+}
 
 /* ─── FAQ Data ─────────────────────────────────────────────────────────────── */
 const faqs = [
@@ -73,7 +83,9 @@ const faqs = [
 ];
 
 /* ─── Page Component ───────────────────────────────────────────────────────── */
-export default function EnMppscMainsSyllabusPage() {
+export default async function EnMppscMainsSyllabusPage() {
+  const repo = await getContentRepository();
+  const examPage = await repo.getExamPage("mppsc-mains-syllabus", "en");
   const pageUrl = `${siteConfig.url}/en/mppsc/mains-syllabus`;
 
   const breadcrumb = breadcrumbJsonLd([

@@ -11,32 +11,44 @@ import {
   faqJsonLd,
   jsonLdGraph,
 } from "@/lib/seo/jsonld";
+import { getContentRepository } from "@/lib/content/content-repository";
+import { InlineCounsellingCta } from "@/components/mppsc/inline-counselling-cta";
+import {
+  ExamPageMetaBar,
+  ExamPageSummaryAndFacts,
+  ExamPageChangelog,
+} from "@/components/mppsc/exam-page-blocks";
 import { siteConfig } from "@/lib/site-config";
 
-export const metadata: Metadata = buildMetadata({
-  title:
-    "MPPSC Prelims Syllabus 2026 PDF in English (10 Units) | Aakar IAS",
-  description:
-    "MPPSC Prelims Syllabus 2026 in English PDF Download: 10 Units breakdown for Paper 1 General Studies and Paper 2 CSAT. Exam pattern, marks scheme & free PDF download.",
-  path: "/en/mppsc/prelims-syllabus",
-  locale: "en",
-  keywords: [
-    "mppsc prelims syllabus 2026",
-    "mppsc prelims syllabus 2026 pdf",
-    "mppsc prelims syllabus 2026 english",
-    "mppsc prelims syllabus 2026 pdf english",
-    "mppsc prelims syllabus",
-    "mppsc pre syllabus english pdf",
-    "mppsc syllabus 2026 pdf prelims english",
-    "MPPSC State Service Prelims Exam Pattern",
-  ],
-  type: "article",
-  publishedTime: "2026-01-10",
-  modifiedTime: new Date().toISOString().split("T")[0],
-  category: "MPPSC",
-});
+export async function generateMetadata(): Promise<Metadata> {
+  const repo = await getContentRepository();
+  const examPage = await repo.getExamPage("mppsc-prelims-syllabus", "en");
+  return buildMetadata({
+    title: examPage?.seoTitle || "MPPSC Prelims Syllabus 2026-27 PDF: GS 10 Units + CSAT (Hindi/English)",
+    description:
+      examPage?.metaDescription ||
+      "MPPSC Prelims Syllabus 2026-27 in English PDF Download: 10 Units breakdown for Paper 1 General Studies and Paper 2 CSAT. Exam pattern, marks scheme & free PDF download.",
+    path: "/en/mppsc/prelims-syllabus",
+    locale: "en",
+    keywords: examPage?.keywords?.length
+      ? examPage.keywords
+      : [
+          "mppsc prelims syllabus",
+          "mppsc prelims syllabus 2026-27",
+          "mppsc prelims syllabus 2027",
+          "mppsc prelims syllabus english",
+          "MPPSC State Service Prelims Exam Pattern",
+        ],
+    type: "article",
+    publishedTime: "2026-01-10",
+    modifiedTime: examPage?.lastUpdated || "2026-12-04",
+    category: "MPPSC",
+  });
+}
 
-export default function EnMppscPrelimsSyllabusPage() {
+export default async function EnMppscPrelimsSyllabusPage() {
+  const repo = await getContentRepository();
+  const examPage = await repo.getExamPage("mppsc-prelims-syllabus", "en");
   const pageUrl = `${siteConfig.url}/en/mppsc/prelims-syllabus`;
 
   const breadcrumb = breadcrumbJsonLd([
@@ -70,8 +82,9 @@ export default function EnMppscPrelimsSyllabusPage() {
               MPPSC Prelims 2026 PDF
             </span>
             <h1 className="mt-4 text-balance text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-5xl">
-              MPPSC Prelims Syllabus 2026 PDF in English (10 Units GS &amp; CSAT)
+              {examPage?.h1 || "MPPSC Prelims Syllabus 2026-27: GS 10 Units & CSAT PDF"}
             </h1>
+            <ExamPageMetaBar examPage={examPage} locale="en" />
             <p className="mt-4 text-pretty text-lg text-white/75">
               Official MPPSC State Service Prelims Examination 2026 complete syllabus in English Medium — Paper 1 General Studies (10 Units) & Paper 2 CSAT.
             </p>
@@ -120,6 +133,8 @@ export default function EnMppscPrelimsSyllabusPage() {
       <Section>
         <Container size="narrow">
           <div className="prose prose-aakar dark:prose-invert max-w-none">
+            <ExamPageSummaryAndFacts examPage={examPage} locale="en" />
+            <InlineCounsellingCta locale="en" />
             <h2>MPPSC Prelims Exam Scheme</h2>
             <div className="overflow-x-auto">
               <table>
